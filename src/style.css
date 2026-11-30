@@ -218,6 +218,60 @@ html[data-active-lang="uk"] [data-lang="uk"] {
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
 }
 
+/* ---------- Aktuelles: news list ---------- */
+
+.news-list {
+  display: grid;
+  row-gap: 5rem;
+  margin-top: 3rem;
+}
+
+.news-item {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@variant sm {
+  .news-list {
+    row-gap: 6rem;
+    margin-top: 3.5rem;
+  }
+}
+
+/* Desktop: media and text side by side, alternating per position,
+   so the zigzag stays intact however main.js orders the items. */
+@variant lg {
+  .news-item {
+    grid-template-columns: 7fr 5fr;
+    column-gap: 3.5rem;
+  }
+
+  .news-item:nth-child(even) {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .news-item:nth-child(even) > .news-body {
+    order: -1;
+  }
+}
+
+.news-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.news-chips li {
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-brand-navy);
+  background-color: white;
+  border: 1px solid rgb(226 232 240);
+}
+
 /* ---------- Aktuelles: video cards ---------- */
 
 .video-frame {

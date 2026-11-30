@@ -95,10 +95,18 @@ videoFrames.forEach((frame) => {
 })
 
 /* ---------------------------------------------------------
-   Aktuelles: event status. Items with data-event-date
-   (YYYY-MM-DD) get data-event-status="today" | "past" |
-   "upcoming", compared against the visitor's local date;
-   CSS shows the matching badge.
+   Aktuelles: event status and order.
+   Items with data-event-date (YYYY-MM-DD, optional
+   data-event-end for series) get data-event-status, compared
+   against the visitor's local date:
+     "today"    – the (start) day itself
+     "upcoming" – starts later
+     "ongoing"  – series that started and has not ended
+     "past"     – end (or the single day) is over
+   CSS shows the matching badge. The list is then ordered:
+   upcoming/today/ongoing first (soonest start first), past
+   events next (most recent first), undated items last in
+   their markup order.
 --------------------------------------------------------- */
 const now = new Date()
 const todayKey = [
@@ -107,11 +115,38 @@ const todayKey = [
   String(now.getDate()).padStart(2, '0'),
 ].join('-')
 
-document.querySelectorAll('[data-event-date]').forEach((item) => {
-  const date = item.getAttribute('data-event-date')
-  const status = date === todayKey ? 'today' : date < todayKey ? 'past' : 'upcoming'
-  item.setAttribute('data-event-status', status)
-})
+function eventStatus(start, end) {
+  if (start === todayKey) return 'today'
+  if (start > todayKey) return 'upcoming'
+  return end >= todayKey ? 'ongoing' : 'past'
+}
+
+const newsList = document.querySelector('[data-news-list]')
+
+if (newsList) {
+  const entries = [...newsList.children].map((item, index) => {
+    const start = item.getAttribute('data-event-date')
+    if (!start) return { item, index, group: 2, key: '' }
+
+    const end = item.getAttribute('data-event-end') || start
+    const status = eventStatus(start, end)
+    item.setAttribute('data-event-status', status)
+    return status === 'past'
+      ? { item, index, group: 1, key: end }
+      : { item, index, group: 0, key: start }
+  })
+
+  entries.sort((a, b) => {
+    if (a.group !== b.group) return a.group - b.group
+    if (a.key !== b.key) {
+      const ascending = a.key < b.key ? -1 : 1
+      return a.group === 1 ? -ascending : ascending
+    }
+    return a.index - b.index
+  })
+
+  newsList.append(...entries.map((entry) => entry.item))
+}
 
 /* ---------------------------------------------------------
    Contact form: no backend, so it opens the visitor's own
