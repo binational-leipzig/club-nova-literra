@@ -26,43 +26,27 @@
     >
 
     <!-- ================= HEADER ================= -->
-    <header
-      id="site-header"
-      class="fixed top-0 inset-x-0 z-40 transition-colors duration-300"
-      data-header
-    >
-      <div
-        class="header-bar mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between h-20"
-      >
+    <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+      <div class="header-bar mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between h-20">
         <a href="#top" class="flex items-center gap-3 shrink-0">
-          <img
-            src="/src/assets/logo-white.svg"
-            alt="Club Nova LiTerra"
-            class="w-auto"
-            data-logo
-          />
+          <img src="/src/assets/logo-white.svg" alt="Club Nova LiTerra" class="w-auto" data-logo />
         </a>
 
-        <nav class="hidden lg:flex items-center gap-8 font-semibold text-lg">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 font-semibold text-base xl:text-lg">
           <a class="nav-link" href="#projekt">
-            <span data-lang="de">Über das Projekt</span
-            ><span data-lang="uk">Про проєкт</span>
-          </a>
-          <a class="nav-link" href="#aktuelles">
-            <span data-lang="de">Aktuelles</span
-            ><span data-lang="uk">Актуальне</span>
+            <span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span>
           </a>
           <a class="nav-link" href="#angebote">
-            <span data-lang="de">Angebote</span
-            ><span data-lang="uk">Наші заходи</span>
+            <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
+          </a>
+          <a class="nav-link" href="#announcements">
+            <span data-lang="de">Ankündigungen</span><span data-lang="uk">Оголошення</span>
           </a>
           <a class="nav-link" href="#mitmachen">
-            <span data-lang="de">Mitmachen</span
-            ><span data-lang="uk">Долучитися</span>
+            <span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span>
           </a>
           <a class="nav-link" href="#kontakt">
-            <span data-lang="de">Kontakt</span
-            ><span data-lang="uk">Контакти</span>
+            <span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span>
           </a>
         </nav>
 
@@ -77,16 +61,8 @@
               class="lang-toggle-thumb absolute top-1 left-1 h-7 w-[48px] rounded-full bg-brand-mint"
               data-thumb
             ></span>
-            <span
-              class="relative z-10 w-1/2 text-center"
-              data-toggle-label="de"
-              >DE</span
-            >
-            <span
-              class="relative z-10 w-1/2 text-center"
-              data-toggle-label="uk"
-              >UKR</span
-            >
+            <span class="relative z-10 w-1/2 text-center">DE</span>
+            <span class="relative z-10 w-1/2 text-center">UKR</span>
           </button>
 
           <button
@@ -98,7 +74,6 @@
           >
             <svg
               class="w-5 h-5"
-              data-icon-open
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -118,24 +93,19 @@
       >
         <nav class="flex flex-col p-2 font-medium">
           <a class="mobile-nav-link" href="#projekt">
-            <span data-lang="de">Über das Projekt</span
-            ><span data-lang="uk">Про проєкт</span>
-          </a>
-          <a class="mobile-nav-link" href="#aktuelles">
-            <span data-lang="de">Aktuelles</span
-            ><span data-lang="uk">Актуальне</span>
+            <span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span>
           </a>
           <a class="mobile-nav-link" href="#angebote">
-            <span data-lang="de">Angebote</span
-            ><span data-lang="uk">Наші заходи</span>
+            <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
+          </a>
+          <a class="mobile-nav-link" href="#announcements">
+            <span data-lang="de">Ankündigungen</span><span data-lang="uk">Оголошення</span>
           </a>
           <a class="mobile-nav-link" href="#mitmachen">
-            <span data-lang="de">Mitmachen</span
-            ><span data-lang="uk">Долучитися</span>
+            <span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span>
           </a>
           <a class="mobile-nav-link" href="#kontakt">
-            <span data-lang="de">Kontakt</span
-            ><span data-lang="uk">Контакти</span>
+            <span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span>
           </a>
         </nav>
       </div>
@@ -150,27 +120,22 @@
         class="relative isolate overflow-hidden bg-[url('/src/assets/topo-bg.jpg')] bg-cover bg-center"
       >
         <div
-          class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-32 pb-20 md:pt-40 md:pb-28"
+          class="hero-layout relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-32 pb-20 md:pt-40 md:pb-28"
         >
           <div
-            class="max-w-2xl rounded-3xl bg-white/95 backdrop-blur px-7 py-8 sm:px-10 sm:py-10 shadow-2xl"
+            class="hero-project rounded-3xl bg-white/95 backdrop-blur px-7 py-8 sm:px-10 sm:py-10 shadow-2xl"
           >
             <p
               class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-teal"
             >
-              <span
-                class="h-1.5 w-1.5 rounded-full bg-brand-teal inline-block"
-              ></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-teal inline-block"></span>
               <span data-lang="de">Unser <em>Peer-to-Peer-</em>Projekt</span
               ><span data-lang="uk">Наш <em class="normal-case">peer-to-peer-</em>проект</span>
             </p>
 
-            <h1
-              class="font-display mt-4 text-[1.75rem] leading-tight sm:text-4xl text-brand-navy"
-            >
+            <h1 class="font-display mt-4 text-[1.75rem] leading-tight sm:text-4xl text-brand-navy">
               <span data-lang="de"
-                >Club ‘Nova LiTerra’: Themen-Workshops, Exkursionen und
-                Produktionen</span
+                >Club ‘Nova LiTerra’: Themen-Workshops, Exkursionen und Produktionen</span
               >
               <span data-lang="uk"
                 >Клуб ‘Nova LiTerra’: тематичні воркшопи, екскурсії та творчі майстерні</span
@@ -179,30 +144,56 @@
 
             <p class="mt-4 text-[15px] leading-relaxed text-slate-600">
               <span data-lang="de"
-                >Das Projekt richtet sich an junge ukrainische Geflüchtete und
-                zielt auf Empowerment, Selbstwirksamkeit und gesellschaftliche
-                Teilhabe durch Workshops, Exkursionen, Praktika, Mentoring und
-                kreative Werkstattformate.</span
+                >Das Projekt richtet sich an junge ukrainische Geflüchtete und zielt auf
+                Empowerment, Selbstwirksamkeit und gesellschaftliche Teilhabe durch Workshops,
+                Exkursionen, Praktika, Mentoring und kreative Werkstattformate.</span
               >
               <span data-lang="uk"
-                >Проєкт спрямований на молодих біженців з України і має на меті розширення їхніх можливостей, розвитку відчуття власної ефективності та залучення до суспільного життя за допомогою воркшопів, екскурсій, стажувань, менторства та творчих майстерень.</span
+                >Проєкт спрямований на молодих біженців з України і має на меті розширення їхніх
+                можливостей, розвитку відчуття власної ефективності та залучення до суспільного
+                життя за допомогою воркшопів, екскурсій, стажувань, менторства та творчих
+                майстерень.</span
               >
             </p>
 
-            <a href="#projekt" class="btn-pill bg-brand-mint text-brand-navy hover:bg-brand-mint-dark mt-7">
-              <span data-lang="de">Mehr erfahren</span
-              ><span data-lang="uk">Дізнатися більше</span>
-              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            <a
+              href="#projekt"
+              class="btn-pill bg-brand-mint text-brand-navy hover:bg-brand-mint-dark mt-7"
+            >
+              <span data-lang="de">Mehr erfahren</span><span data-lang="uk">Дізнатися більше</span>
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
             </a>
           </div>
+          <aside
+            id="hero-event"
+            class="hero-event bg-white/95 backdrop-blur shadow-2xl"
+            aria-labelledby="hero-event-label"
+            hidden
+          ></aside>
         </div>
       </section>
 
       <!-- ================= FUNDING STRIP ================= -->
       <div class="border-b border-slate-200 bg-white">
         <p class="mx-auto max-w-7xl px-5 sm:px-8 py-4 text-xs text-slate-500 leading-relaxed">
-          <span data-lang="de">Diese Maßnahme wird mitfinanziert mit Steuermitteln auf Grundlage des vom Sächsischen Landtag beschlossenen Haushaltes.</span>
-          <span data-lang="uk">Цей захід співфінансується за рахунок податкових надходжень на підставі бюджету, затвердженого Саксонським ландтагом.</span>
+          <span data-lang="de"
+            >Diese Maßnahme wird mitfinanziert mit Steuermitteln auf Grundlage des vom Sächsischen
+            Landtag beschlossenen Haushaltes.</span
+          >
+          <span data-lang="uk"
+            >Цей захід співфінансується за рахунок податкових надходжень на підставі бюджету,
+            затвердженого Саксонським ландтагом.</span
+          >
         </p>
       </div>
 
@@ -210,8 +201,7 @@
       <section id="projekt" class="py-20 sm:py-28 scroll-mt-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <span class="eyebrow">
-            <span data-lang="de">Über das Projekt</span
-            ><span data-lang="uk">Про проєкт</span>
+            <span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span>
           </span>
 
           <div class="mt-4 grid lg:grid-cols-2 gap-x-16 gap-y-14">
@@ -222,23 +212,26 @@
               </h2>
               <p class="mt-5 text-slate-600 leading-relaxed">
                 <span data-lang="de"
-                  >Seit der Lockerung der ukrainischen Ausreiseregelungen
-                  Ende August 2025 sind viele insbesondere männliche
-                  Geflüchtete aus der Ukraine im Alter von 18 bis 22 Jahren
-                  auch nach Sachsen gekommen. Nach vier Jahren unter den
-                  Bedingungen des Krieges eröffnete sich für diese jungen
-                  Menschen erstmals die Möglichkeit, ihr Leben in einem
-                  sicheren Umfeld neu auszurichten und sich auf Bildungswege,
-                  berufliche Perspektiven sowie gesellschaftliche Teilhabe zu
-                  konzentrieren. Der Übergang in stabilere
-                  Lebensverhältnisse gestaltet sich jedoch aus vielen Gründen
-                  herausfordernd. Die jungen Menschen befinden sich häufig in
-                  einer Situation erhöhter sozialer Isolation, eingeschränkter
-                  Orientierungsmöglichkeiten und begrenzter gesellschaftlicher
-                  Teilhabe.</span
+                  >Seit der Lockerung der ukrainischen Ausreiseregelungen Ende August 2025 sind
+                  viele insbesondere männliche Geflüchtete aus der Ukraine im Alter von 18 bis 22
+                  Jahren auch nach Sachsen gekommen. Nach vier Jahren unter den Bedingungen des
+                  Krieges eröffnete sich für diese jungen Menschen erstmals die Möglichkeit, ihr
+                  Leben in einem sicheren Umfeld neu auszurichten und sich auf Bildungswege,
+                  berufliche Perspektiven sowie gesellschaftliche Teilhabe zu konzentrieren. Der
+                  Übergang in stabilere Lebensverhältnisse gestaltet sich jedoch aus vielen Gründen
+                  herausfordernd. Die jungen Menschen befinden sich häufig in einer Situation
+                  erhöhter sozialer Isolation, eingeschränkter Orientierungsmöglichkeiten und
+                  begrenzter gesellschaftlicher Teilhabe.</span
                 >
                 <span data-lang="uk"
-                  >З моменту пом’якшення українських правил виїзду з країни наприкінці серпня 2025 року багато біженців з України, зокрема чоловіків віком від 18 до 22 років, прибули також до Саксонії. Після чотирьох років життя в умовах війни для цих молодих людей вперше з’явилася можливість почати нове життя в безпечному середовищі та зосередитися на освіті, професійних перспективах та участі в суспільному житті. Однак перехід до стабільніших життєвих умов з багатьох причин виявляється складним. Молоді люди часто опиняються в ситуації посиленої соціальної ізоляції, обмежених можливостей для орієнтації та соціального включення.</span
+                  >З моменту пом’якшення українських правил виїзду з країни наприкінці серпня 2025
+                  року багато біженців з України, зокрема чоловіків віком від 18 до 22 років,
+                  прибули також до Саксонії. Після чотирьох років життя в умовах війни для цих
+                  молодих людей вперше з’явилася можливість почати нове життя в безпечному
+                  середовищі та зосередитися на освіті, професійних перспективах та участі в
+                  суспільному житті. Однак перехід до стабільніших життєвих умов з багатьох причин
+                  виявляється складним. Молоді люди часто опиняються в ситуації посиленої соціальної
+                  ізоляції, обмежених можливостей для орієнтації та соціального включення.</span
                 >
               </p>
             </div>
@@ -250,28 +243,28 @@
               </h2>
               <p class="mt-5 text-slate-600 leading-relaxed">
                 <span data-lang="de"
-                  >Gemeinsam mit ehrenamtlichen <em>Peer</em>-Mentor*innen wollen wir
-                  junge Menschen dabei unterstützen, sich in der deutschen
-                  Migrationsgesellschaft sozial, kulturell und institutionell
-                  besser zu orientieren, ihnen Teilhabeperspektiven aufzuzeigen
+                  >Gemeinsam mit ehrenamtlichen <em>Peer</em>-Mentor*innen wollen wir junge Menschen
+                  dabei unterstützen, sich in der deutschen Migrationsgesellschaft sozial, kulturell
+                  und institutionell besser zu orientieren, ihnen Teilhabeperspektiven aufzuzeigen
                   und Selbstwirksamkeitserfahrungen zu ermöglichen.</span
                 >
                 <span data-lang="uk"
-                  >Разом із <em>peer</em>-менторами та менторками ми хочемо підтримати молодих людей у кращому соціальному, культурному та інституційному орієнтуванні в німецькому міграційному суспільстві, показати їм перспективи участі в суспільному житті та надати можливість відчути власну ефективність.</span
+                  >Разом із <em>peer</em>-менторами та менторками ми хочемо підтримати молодих людей
+                  у кращому соціальному, культурному та інституційному орієнтуванні в німецькому
+                  міграційному суспільстві, показати їм перспективи участі в суспільному житті та
+                  надати можливість відчути власну ефективність.</span
                 >
               </p>
               <p class="mt-4 text-slate-600 leading-relaxed">
                 <span data-lang="de"
-                  >Wir setzen bei ihren Erfahrungen, Bedarfen, Ressourcen,
-                  Interessen und Neugier an, und bieten konkrete Räume und
-                  Gelegenheiten, eigene Themen einzubringen und Ideen zu
-                  verwirklichen.</span
+                  >Wir setzen bei ihren Erfahrungen, Bedarfen, Ressourcen, Interessen und Neugier
+                  an, und bieten konkrete Räume und Gelegenheiten, eigene Themen einzubringen und
+                  Ideen zu verwirklichen.</span
                 >
                 <span data-lang="uk"
-                  >Ми орієнтуємося на їхній досвід, потреби, ресурси,
-                  інтереси та цікавість і пропонуємо конкретні простори та
-                  можливості для того, щоб вони могли порушувати власні теми
-                  та реалізовувати свої ідеї.</span
+                  >Ми орієнтуємося на їхній досвід, потреби, ресурси, інтереси та цікавість і
+                  пропонуємо конкретні простори та можливості для того, щоб вони могли порушувати
+                  власні теми та реалізовувати свої ідеї.</span
                 >
               </p>
             </div>
@@ -287,377 +280,288 @@
         </p>
       </div>
 
-      <!-- ================= AKTUELLES ================= -->
-      <section id="aktuelles" class="py-20 sm:py-28 scroll-mt-24">
+      <!-- ================= EVENTS ================= -->
+      <section id="angebote" class="scroll-mt-24" aria-labelledby="offers-title">
+        <div
+          class="relative py-20 sm:py-28 bg-[url('/src/assets/topo-bg.jpg')] bg-cover bg-center text-white overflow-hidden"
+        >
+          <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+            <div class="max-w-2xl">
+              <span class="eyebrow text-brand-mint">
+                <span data-lang="de">Angebote</span><span data-lang="uk">Наші заходи</span>
+              </span>
+              <h2 id="offers-title" class="font-display mt-4 text-2xl sm:text-3xl">
+                <span data-lang="de">Was passiert im Projekt?</span
+                ><span data-lang="uk">Що відбувається в рамках проєкту?</span>
+              </h2>
+              <p class="mt-4 text-white/70">
+                <span data-lang="de">Wir konzipieren, organisieren und führen durch:</span
+                ><span data-lang="uk">Ми розробляємо, організовуємо та проводимо:</span>
+              </p>
+            </div>
+            <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              <div class="offer-card">
+                <span class="offer-num">01</span>
+                <h3 class="font-display text-lg mt-4">
+                  <span data-lang="de">Themen-Workshops</span
+                  ><span data-lang="uk">Тематичні семінари</span>
+                </h3>
+                <p class="mt-2 text-sm text-white/85">
+                  <span data-lang="de">zu migrationsgesellschaftlicher Orientierung</span
+                  ><span data-lang="uk">з орієнтації в міграційному суспільстві</span>
+                </p>
+              </div>
+              <div class="offer-card">
+                <span class="offer-num">02</span>
+                <h3 class="font-display text-lg mt-4">
+                  <span data-lang="de">Austausch&shy;plattformen</span
+                  ><span data-lang="uk">Платформи для обміну думками</span>
+                </h3>
+                <p class="mt-2 text-sm text-white/85">
+                  <span data-lang="de">zu den für junge Menschen relevanten Themen</span
+                  ><span data-lang="uk">щодо тем, актуальних для молодих людей</span>
+                </p>
+              </div>
+              <div class="offer-card">
+                <span class="offer-num">03</span>
+                <h3 class="font-display text-lg mt-4">
+                  <span data-lang="de">Exkursionen</span><span data-lang="uk">Екскурсії</span>
+                </h3>
+                <p class="mt-2 text-sm text-white/85">
+                  <span data-lang="de"
+                    >an Orte des jungen Engagements und der Kultur in Sachsen</span
+                  ><span data-lang="uk">до місць молодіжної активності та культури в Саксонії</span>
+                </p>
+              </div>
+              <div class="offer-card">
+                <span class="offer-num">04</span>
+                <h3 class="font-display text-lg mt-4">
+                  <span data-lang="de">Praktika</span><span data-lang="uk">Стажування</span>
+                </h3>
+                <p class="mt-2 text-sm text-white/85">
+                  <span data-lang="de">bei einzelnen Organisationen</span
+                  ><span data-lang="uk">в окремих організаціях</span>
+                </p>
+              </div>
+              <div class="offer-card">
+                <span class="offer-num">05</span>
+                <h3 class="font-display text-lg mt-4">
+                  <span data-lang="de">Werkstätten</span><span data-lang="uk">Майстерні</span>
+                </h3>
+                <p class="mt-2 text-sm text-white/85">
+                  <span data-lang="de"
+                    >für die Entwicklung eigener Projekte und künstlerische Produktionen</span
+                  ><span data-lang="uk">для розробки власних проєктів та художніх продуктів</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="events-hub" class="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-20">
+          <span id="aktuelles" class="block scroll-mt-28" aria-hidden="true"></span>
+          <span id="kalender" class="block scroll-mt-28" aria-hidden="true"></span>
+          <div class="events-heading">
+            <div>
+              <span class="eyebrow">Club Nova LiTerra</span>
+              <h2
+                id="events-title"
+                class="font-display mt-4 text-2xl sm:text-3xl text-brand-navy"
+                tabindex="-1"
+              >
+                <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
+              </h2>
+              <p class="events-intro">
+                <span data-lang="de"
+                  >Workshops, Austausch, Exkursionen, Praktika und Werkstätten — komm dazu oder
+                  gestalte mit.</span
+                >
+                <span data-lang="uk"
+                  >Воркшопи, зустрічі, екскурсії, стажування та майстерні — приходь або створюй
+                  разом з нами.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="events-toolbar">
+            <details id="event-filters" class="event-filters">
+              <summary>
+                <span id="events-filter-label"></span
+                ><svg
+                  class="filter-chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="event-filter-options">
+                <fieldset id="events-period-filter">
+                  <legend>
+                    <span data-lang="de">Zeitraum</span><span data-lang="uk">Коли</span>
+                  </legend>
+                  <button type="button" data-view="upcoming" aria-pressed="true">
+                    <span data-lang="de">Demnächst</span><span data-lang="uk">Майбутні</span>
+                  </button>
+                  <button type="button" data-view="past" aria-pressed="false">
+                    <span data-lang="de">Vergangen</span><span data-lang="uk">Минулі</span>
+                  </button>
+                </fieldset>
+                <fieldset>
+                  <legend>
+                    <span data-lang="de">Format</span><span data-lang="uk">Формат</span>
+                  </legend>
+                  <button type="button" data-type-filter="all" aria-pressed="true">
+                    <span data-lang="de">Alle</span><span data-lang="uk">Усі</span>
+                  </button>
+                  <button type="button" data-type-filter="activity" aria-pressed="false">
+                    <span class="filter-dot" data-type="activity" aria-hidden="true"></span
+                    ><span data-lang="de">Veranstaltungen</span
+                    ><span data-lang="uk">Події та заняття</span>
+                  </button>
+                  <button type="button" data-type-filter="planning" aria-pressed="false">
+                    <span class="filter-dot" data-type="planning" aria-hidden="true"></span
+                    ><span data-lang="de">Gemeinsam planen</span
+                    ><span data-lang="uk">Плануємо разом</span>
+                  </button>
+                </fieldset>
+              </div>
+            </details>
+            <div class="events-tabs" role="tablist" aria-label="Ansicht / Вигляд">
+              <button
+                id="events-tab-list"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="events-panel"
+                data-mode="list"
+              >
+                <span data-lang="de">Liste</span><span data-lang="uk">Список</span>
+              </button>
+              <button
+                id="events-tab-calendar"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="events-panel"
+                tabindex="-1"
+                data-mode="calendar"
+              >
+                <span data-lang="de">Kalender</span><span data-lang="uk">Календар</span>
+              </button>
+            </div>
+          </div>
+          <p id="planning-intro" class="planning-intro" hidden>
+            <span data-lang="de"
+              >Besprich Ideen und gestalte die nächsten Veranstaltungen mit — auch wenn du zum
+              ersten Mal dabei bist.</span
+            >
+            <span data-lang="uk"
+              >Обговорюємо ідеї та готуємо наступні події. Долучайся, навіть якщо ти вперше в
+              клубі.</span
+            >
+          </p>
+          <div
+            id="events-panel"
+            class="events-panel"
+            role="tabpanel"
+            aria-labelledby="events-tab-list"
+            tabindex="0"
+          ></div>
+          <div id="events-pagination" class="events-pagination" hidden>
+            <p
+              class="event-note"
+              data-events-count
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+            <div class="events-pagination-actions">
+              <button
+                type="button"
+                class="event-primary"
+                data-events-more
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Mehr anzeigen</span><span data-lang="uk">Показати ще</span>
+              </button>
+              <button
+                type="button"
+                class="event-text-button"
+                data-events-collapse
+                aria-controls="events-panel"
+                hidden
+              >
+                <span data-lang="de">Weniger anzeigen</span><span data-lang="uk">Згорнути</span>
+              </button>
+            </div>
+          </div>
+          <p id="events-footnote" class="events-footnote"></p>
+          <noscript
+            ><p class="mt-4 text-slate-600">
+              Bitte aktiviere JavaScript / Увімкни JavaScript, щоб переглянути події.
+            </p></noscript
+          >
+          <dialog
+            id="event-dialog"
+            aria-labelledby="event-title"
+            aria-describedby="event-description"
+          >
+            <form method="dialog" class="event-dialog-actions flex justify-end">
+              <button class="event-control" autofocus>
+                <span data-lang="de">Schließen</span><span data-lang="uk">Закрити</span>
+              </button>
+            </form>
+            <div id="event-dialog-body" class="event-dialog-body" tabindex="0">
+              <p class="mb-4"><span class="event-label" data-event-status></span></p>
+              <time class="font-semibold text-brand-blue"></time>
+              <h3 id="event-title" class="font-display mt-3 text-2xl text-brand-navy"></h3>
+              <p
+                id="event-description"
+                class="mt-4 text-slate-600 leading-relaxed"
+                data-event-description
+              ></p>
+              <dl class="event-meta" data-event-meta></dl>
+              <a
+                id="event-contact"
+                href="#kontakt"
+                class="btn-pill mt-6 bg-brand-navy text-white hover:bg-brand-indigo"
+                hidden
+              ></a>
+              <p id="event-contact-note" class="event-mail-note"></p>
+              <div id="event-media" class="event-media"></div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <!-- ================= ANNOUNCEMENTS ================= -->
+      <section
+        id="announcements"
+        class="announcements-section pt-16 pb-6 scroll-mt-24"
+        aria-labelledby="announcements-title"
+      >
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
-          <div class="max-w-2xl">
-            <span class="eyebrow">
-              <span data-lang="de">Aktuelles</span><span data-lang="uk">Актуальне</span>
-            </span>
-            <h2 class="font-display mt-4 text-2xl sm:text-3xl text-brand-navy">
-              <span data-lang="de">Neues aus dem Club</span
-              ><span data-lang="uk">Новини клубу</span>
-            </h2>
-            <p class="mt-4 text-slate-600 leading-relaxed">
-              <span data-lang="de">Termine, Videos und Einblicke in das, was bei uns gerade passiert.</span
-              ><span data-lang="uk">Події, відео та погляд на те, що відбувається в нас зараз.</span>
-            </p>
-          </div>
-
-          <!-- News items. main.js sorts them: upcoming/ongoing events first
-               (soonest first), then past events (latest first), then
-               items without a date. Layout alternates via CSS. -->
-          <div class="news-list" data-news-list>
-            <!-- Schreibwerkstatt: series from 21.01.2027 until project end -->
-            <article class="news-item" data-event-date="2027-01-21" data-event-end="2027-12-31">
-              <figure class="video-frame aspect-video" data-video>
-                <video
-                  preload="none"
-                  playsinline
-                  poster="/media/aktuelles/rita-ein-neuer-anfang.jpg"
-                  src="/media/aktuelles/rita-ein-neuer-anfang.mp4"
-                ></video>
-                <button type="button" class="video-cover" data-video-cover>
-                  <span class="video-play size-16 sm:size-20">
-                    <svg class="size-7 sm:size-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.2 4.64A1 1 0 0 0 6.7 5.5Z"/></svg>
-                  </span>
-                  <span class="video-chip">
-                    <span data-lang="de">Video</span><span data-lang="uk">Відео</span> · 1:24
-                  </span>
-                  <span class="sr-only">
-                    <span data-lang="de">Video abspielen: Ein neuer Anfang</span
-                    ><span data-lang="uk">Відтворити відео: Новий початок</span>
-                  </span>
-                </button>
-              </figure>
-
-              <div class="news-body">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="news-tag">
-                    <span data-lang="de">Schreibwerkstatt</span
-                    ><span data-lang="uk">Письменницька майстерня</span>
-                  </span>
-                  <!-- Status badge: set by main.js from data-event-date -->
-                  <span class="event-status event-status--today" data-when="today">
-                    <span class="event-status-dot" aria-hidden="true"></span>
-                    <span data-lang="de">Heute!</span><span data-lang="uk">Сьогодні!</span>
-                  </span>
-                  <span class="event-status event-status--past" data-when="past">
-                    <span data-lang="de">Vergangene Veranstaltung</span
-                    ><span data-lang="uk">Захід уже відбувся</span>
-                  </span>
-                </div>
-                <h3 class="font-display mt-4 text-2xl sm:text-[1.75rem] leading-tight text-brand-navy">
-                  <span data-lang="de">Ein neuer Anfang: Schreibe deine eigene künstlerische Geschichte</span
-                  ><span data-lang="uk">Новий початок: напиши свою художню історію</span>
-                </h3>
-                <p class="mt-4 text-slate-600 leading-relaxed">
-                  <span data-lang="de"
-                    >Hast du das Gefühl, dass du etwas zu sagen hast? In unserer
-                    Schreibwerkstatt mit der ukrainischen Schriftstellerin
-                    Margaryta Surzhenko schreiben wir gemeinsam eigene
-                    Geschichten.</span
-                  >
-                  <span data-lang="uk"
-                    >Відчуваєш, що тобі є що сказати? У нашій письменницькій
-                    майстерні з українською письменницею Маргаритою Сурженко ми
-                    разом писатимемо власні історії.</span
-                  >
-                </p>
-                <ul class="news-meta mt-6">
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-                    <span>
-                      <span data-lang="de">Ab Januar 2027, donnerstags – alle zwei Wochen</span
-                      ><span data-lang="uk">З січня 2027 року, по четвергах — раз на два тижні</span>
-                    </span>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-                    <span>
-                      <span data-lang="de">Beginn voraussichtlich am 21.01.2027</span
-                      ><span data-lang="uk">Початок попередньо 21.01.2027</span>
-                    </span>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-                    <span>
-                      <span data-lang="de">mit Margaryta Surzhenko</span
-                      ><span data-lang="uk">з Маргаритою Сурженко</span>
-                    </span>
-                  </li>
-                </ul>
-                <a href="#kontakt" class="btn-pill bg-brand-navy text-white hover:bg-brand-indigo mt-8">
-                  <span data-lang="de">Jetzt Interesse melden</span
-                  ><span data-lang="uk">Повідомити про інтерес</span>
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- Kennenlern-Treffen -->
-            <article class="news-item" data-event-date="2026-11-25">
-              <div class="news-media grid grid-cols-2 gap-4 sm:gap-6">
-                <figure class="video-frame aspect-[9/16]" data-video>
-                  <video
-                    preload="none"
-                    playsinline
-                    poster="/media/aktuelles/promo-club-nova-literra.jpg"
-                    src="/media/aktuelles/promo-club-nova-literra.mp4"
-                  ></video>
-                  <button type="button" class="video-cover" data-video-cover>
-                    <span class="video-play size-14 sm:size-16">
-                      <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.2 4.64A1 1 0 0 0 6.7 5.5Z"/></svg>
-                    </span>
-                    <span class="video-chip">Promo · 0:39</span>
-                    <span class="sr-only">
-                      <span data-lang="de">Video abspielen: Promo-Video Club Nova LiTerra</span
-                      ><span data-lang="uk">Відтворити відео: промо клубу Nova LiTerra</span>
-                    </span>
-                  </button>
-                </figure>
-                <figure class="video-frame aspect-[9/16]" data-video>
-                  <video
-                    preload="none"
-                    playsinline
-                    poster="/media/aktuelles/short-promo-nova-literra.jpg"
-                    src="/media/aktuelles/short-promo-nova-literra.mp4"
-                  ></video>
-                  <button type="button" class="video-cover" data-video-cover>
-                    <span class="video-play size-14 sm:size-16">
-                      <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.2 4.64A1 1 0 0 0 6.7 5.5Z"/></svg>
-                    </span>
-                    <span class="video-chip">
-                      <span data-lang="de">Kurz</span><span data-lang="uk">Коротко</span> · 0:11
-                    </span>
-                    <span class="sr-only">
-                      <span data-lang="de">Video abspielen: Kurzvideo zum Treffen</span
-                      ><span data-lang="uk">Відтворити відео: коротке відео про зустріч</span>
-                    </span>
-                  </button>
-                </figure>
-              </div>
-
-              <div class="news-body">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="news-tag">
-                    <span data-lang="de">Kennenlernen</span
-                    ><span data-lang="uk">Знайомство</span>
-                  </span>
-                  <!-- Status badge: set by main.js from data-event-date -->
-                  <span class="event-status event-status--today" data-when="today">
-                    <span class="event-status-dot" aria-hidden="true"></span>
-                    <span data-lang="de">Heute!</span><span data-lang="uk">Сьогодні!</span>
-                  </span>
-                  <span class="event-status event-status--past" data-when="past">
-                    <span data-lang="de">Vergangene Veranstaltung</span
-                    ><span data-lang="uk">Захід уже відбувся</span>
-                  </span>
-                </div>
-                <h3 class="font-display mt-4 text-2xl sm:text-[1.75rem] leading-tight text-brand-navy">
-                  <span data-lang="de">Zeit, uns kennenzulernen!</span
-                  ><span data-lang="uk">Час познайомитися!</span>
-                </h3>
-                <p class="mt-4 text-slate-600 leading-relaxed">
-                  <span data-lang="de"
-                    >Unsere <em>Peer</em>-Mentor*innen laden junge Ukrainer*innen
-                    zu einem Treffen ein: Wir erzählen, was wir schon erlebt
-                    haben und was wir uns ausgedacht haben. Auf euch warten
-                    leckere Snacks, Getränke und viel Raum für Austausch.</span
-                  >
-                  <span data-lang="uk"
-                    >Наші <em>peer</em>-ментори та менторки запрошують молодих
-                    українців і українок на зустріч: поділимося планами та
-                    розкажемо, що вже встигли зробити. На вас чекають смачні
-                    снеки, напої та багато простору для спілкування.</span
-                  >
-                </p>
-                <ul class="news-meta mt-6">
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-                    <span>
-                      <span data-lang="de">25. November 2026</span
-                      ><span data-lang="uk">25 листопада 2026 року</span>
-                    </span>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-                    <span>
-                      <span data-lang="de">18–20 Uhr</span><span data-lang="uk">18:00–20:00</span>
-                    </span>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span>
-                      <span data-lang="de">Smart City Lab, Magazingasse 3, 04109 Leipzig (4. OG)</span
-                      ><span data-lang="uk">Smart City Lab, Magazingasse 3, 04109 Лейпциг (4-й поверх)</span>
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Peer-Mentor*innen gesucht (no date: listed after dated items) -->
-            <article class="news-item">
-              <div class="news-media flex justify-center">
-                <figure class="video-frame aspect-[9/16] w-full max-w-64 sm:max-w-80" data-video>
-                  <video
-                    preload="none"
-                    playsinline
-                    poster="/media/aktuelles/peer-mentoren-gesucht.jpg"
-                    src="/media/aktuelles/peer-mentoren-gesucht.mp4"
-                  ></video>
-                  <button type="button" class="video-cover" data-video-cover>
-                    <span class="video-play size-14 sm:size-16">
-                      <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.2 4.64A1 1 0 0 0 6.7 5.5Z"/></svg>
-                    </span>
-                    <span class="video-chip">
-                      <span data-lang="de">Team</span><span data-lang="uk">Команда</span> · 1:10
-                    </span>
-                    <span class="sr-only">
-                      <span data-lang="de">Video abspielen: Peer-Mentor*innen gesucht</span
-                      ><span data-lang="uk">Відтворити відео: шукаємо peer-менторів</span>
-                    </span>
-                  </button>
-                </figure>
-              </div>
-
-              <div class="news-body">
-                <span class="news-tag">
-                  <span data-lang="de">Mitmachen</span
-                  ><span data-lang="uk">Долучитися</span>
-                </span>
-                <h3 class="font-display mt-4 text-2xl sm:text-[1.75rem] leading-tight text-brand-navy">
-                  <span data-lang="de">Wir suchen <em>Peer</em>-Mentor*innen!</span
-                  ><span data-lang="uk">Шукаємо <em>peer</em>-менторів та менторок!</span>
-                </h3>
-                <p class="mt-4 text-slate-600 leading-relaxed">
-                  <span data-lang="de"
-                    >Mach mit bei unserem <em>Peer-to-Peer</em>-Projekt Club
-                    ‚Nova LiTerra‘! Das Projekt richtet sich an junge Geflüchtete
-                    aus der Ukraine und ihre Freund*innen. Wir suchen junge,
-                    aktive Menschen, die es als <em>Peer</em>-Mentor*innen
-                    mitgestalten.</span
-                  >
-                  <span data-lang="uk"
-                    >Запрошуємо вас долучитися до нашого <em>peer-to-peer</em>-проєкту
-                    Club ‚Nova LiTerra‘ в ролі <em>peer</em>-менторів та менторок!
-                    Проєкт створено для молодих біженців з України та їхніх
-                    друзів. Ми шукаємо молодих, активних людей.</span
-                  >
-                </p>
-                <ul class="news-chips mt-6">
-                  <li><span data-lang="de">Themen-Workshops</span><span data-lang="uk">Тематичні воркшопи</span></li>
-                  <li><span data-lang="de">Austauschplattformen</span><span data-lang="uk">Форуми</span></li>
-                  <li><span data-lang="de">Exkursionen</span><span data-lang="uk">Екскурсії</span></li>
-                  <li><span data-lang="de">Praktika</span><span data-lang="uk">Стажування</span></li>
-                  <li><span data-lang="de">Werkstätten</span><span data-lang="uk">Майстерні</span></li>
-                </ul>
-                <ul class="news-meta mt-6">
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/><path d="m3.5 6 8.5 6L20.5 6"/></svg>
-                    <span>
-                      <span data-lang="de">Bewerbung per E-Mail an nikolenko@verband-binationaler.de</span
-                      ><span data-lang="uk">Заявку надсилайте на nikolenko@verband-binationaler.de</span>
-                    </span>
-                  </li>
-                </ul>
-                <a href="mailto:nikolenko@verband-binationaler.de" class="btn-pill bg-brand-navy text-white hover:bg-brand-indigo mt-8">
-                  <span data-lang="de">Jetzt bewerben</span
-                  ><span data-lang="uk">Надіслати заявку</span>
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-                </a>
-              </div>
-            </article>
-          </div>
+          <h2 id="announcements-title" class="font-display text-2xl text-brand-navy">
+            <span data-lang="de">Ankündigungen</span><span data-lang="uk">Оголошення</span>
+          </h2>
+          <p class="events-intro">
+            <span data-lang="de"
+              >Auch ohne festen Termin kannst du schon Teil des Projekts werden.</span
+            >
+            <span data-lang="uk"
+              >Долучитися до проєкту можна вже зараз — навіть без дати наступної зустрічі.</span
+            >
+          </p>
+          <div id="announcement-list" class="events-cards announcement-list"></div>
         </div>
       </section>
-
-      <!-- ================= WAS PASSIERT IM PROJEKT ================= -->
-      <section id="angebote" class="relative py-20 sm:py-28 scroll-mt-24 bg-[url('/src/assets/topo-bg.jpg')] bg-cover bg-center text-white overflow-hidden">
-
-        <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div class="max-w-2xl">
-            <span class="eyebrow text-brand-mint">
-              <span data-lang="de">Angebote</span><span data-lang="uk">Наші заходи</span>
-            </span>
-            <h2 class="font-display mt-4 text-2xl sm:text-3xl">
-              <span data-lang="de">Was passiert im Projekt?</span
-              ><span data-lang="uk">Що відбувається в рамках проєкту?</span>
-            </h2>
-            <p class="mt-4 text-white/70">
-              <span data-lang="de">Wir konzipieren, organisieren und führen durch:</span
-              ><span data-lang="uk">Ми розробляємо, організовуємо та проводимо:</span>
-            </p>
-          </div>
-
-          <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            <!-- card 1 -->
-            <div class="offer-card">
-              <span class="offer-num">01</span>
-              <h3 class="font-display text-lg mt-4">
-                <span data-lang="de">Themen-Workshops</span
-                ><span data-lang="uk">Тематичні семінари</span>
-              </h3>
-              <p class="mt-2 text-sm text-white/85">
-                <span data-lang="de">zu migrationsgesellschaftlicher Orientierung</span
-                ><span data-lang="uk">з орієнтації в міграційному суспільстві</span>
-              </p>
-            </div>
-            <!-- card 2 -->
-            <div class="offer-card">
-              <span class="offer-num">02</span>
-              <h3 class="font-display text-lg mt-4">
-                <span data-lang="de">Austausch&shy;plattformen</span
-                ><span data-lang="uk">Платформи для обміну думками</span>
-              </h3>
-              <p class="mt-2 text-sm text-white/85">
-                <span data-lang="de">zu den für junge Menschen relevanten Themen</span
-                ><span data-lang="uk">щодо тем, актуальних для молодих людей</span>
-              </p>
-            </div>
-            <!-- card 3 -->
-            <div class="offer-card">
-              <span class="offer-num">03</span>
-              <h3 class="font-display text-lg mt-4">
-                <span data-lang="de">Exkursionen</span
-                ><span data-lang="uk">Екскурсії</span>
-              </h3>
-              <p class="mt-2 text-sm text-white/85">
-                <span data-lang="de">an Orte des jungen Engagements und der Kultur in Sachsen</span
-                ><span data-lang="uk">до місць молодіжної активності та культури в Саксонії</span>
-              </p>
-            </div>
-            <!-- card 4 -->
-            <div class="offer-card">
-              <span class="offer-num">04</span>
-              <h3 class="font-display text-lg mt-4">
-                <span data-lang="de">Praktika</span
-                ><span data-lang="uk">Стажування</span>
-              </h3>
-              <p class="mt-2 text-sm text-white/85">
-                <span data-lang="de">bei einzelnen Organisationen</span
-                ><span data-lang="uk">в окремих організаціях</span>
-              </p>
-            </div>
-            <!-- card 5 -->
-            <div class="offer-card">
-              <span class="offer-num">05</span>
-              <h3 class="font-display text-lg mt-4">
-                <span data-lang="de">Werkstätten</span
-                ><span data-lang="uk">Майстерні</span>
-              </h3>
-              <p class="mt-2 text-sm text-white/85">
-                <span data-lang="de">für die Entwicklung eigener Projekte und künstlerische Produktionen</span
-                ><span data-lang="uk">для розробки власних проєктів та художніх продуктів</span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= MITMACHEN ================= -->
-      <section id="mitmachen" class="py-20 sm:py-28 scroll-mt-24">
+      <section id="mitmachen" class="pt-8 pb-16 sm:pb-20 scroll-mt-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <div class="max-w-2xl mx-auto text-center">
             <span class="eyebrow justify-center">
@@ -678,21 +582,17 @@
               </h3>
               <p class="mt-3 text-slate-600 text-[15px] leading-relaxed">
                 <span data-lang="de"
-                  >Hast du Lust, dich als Workshop-Leitende auszuprobieren?
-                  Oder spannende Organisationen und kulturelle Orte in
-                  Sachsen kennenzulernen und Exkursionen in diese zu
-                  begleiten? Oder mit den Teilnehmenden Projekte und
-                  Produktionen zu entwickeln, um gemeinsame Themen und
-                  Interessen in den Austausch und in die Öffentlichkeit zu
-                  bringen?</span
+                  >Hast du Lust, dich als Workshop-Leitende auszuprobieren? Oder spannende
+                  Organisationen und kulturelle Orte in Sachsen kennenzulernen und Exkursionen in
+                  diese zu begleiten? Oder mit den Teilnehmenden Projekte und Produktionen zu
+                  entwickeln, um gemeinsame Themen und Interessen in den Austausch und in die
+                  Öffentlichkeit zu bringen?</span
                 >
                 <span data-lang="uk"
-                  >Чи хочеш спробувати себе в ролі ведучого/ведучої
-                  воркшопів? Або познайомитися з цікавими організаціями та
-                  культурними установами в Саксонії та супроводжувати
-                  екскурсії до них? Або розробляти разом з учасниками
-                  проекти та творчі продукти, щоб визначити спільні теми та
-                  донести їх до широкої публіки?</span
+                  >Чи хочеш спробувати себе в ролі ведучого/ведучої воркшопів? Або познайомитися з
+                  цікавими організаціями та культурними установами в Саксонії та супроводжувати
+                  екскурсії до них? Або розробляти разом з учасниками проекти та творчі продукти,
+                  щоб визначити спільні теми та донести їх до широкої публіки?</span
                 >
               </p>
               <p class="mt-5 font-display text-brand-teal">
@@ -709,17 +609,14 @@
               </h3>
               <p class="mt-3 text-slate-600 text-[15px] leading-relaxed">
                 <span data-lang="de"
-                  >Habt Ihr Interesse als Organisation, Projekt, Initiative,
-                  Personen mit uns zusammenzuarbeiten, mit uns
-                  Austauschrunden zu organisieren, bei Euch Workshops
-                  durchführen zu lassen oder einen Exkursions- bzw.
-                  Praktika-Ort anzubieten?</span
+                  >Habt Ihr Interesse als Organisation, Projekt, Initiative, Personen mit uns
+                  zusammenzuarbeiten, mit uns Austauschrunden zu organisieren, bei Euch Workshops
+                  durchführen zu lassen oder einen Exkursions- bzw. Praktika-Ort anzubieten?</span
                 >
                 <span data-lang="uk"
-                  >Чи зацікавлені ви як організація, проєкт, ініціатива чи
-                  окремі особи у співпраці з нами, в організації форумів, у
-                  проведенні у вас воркшопів або у наданні місця для
-                  екскурсій чи стажування?</span
+                  >Чи зацікавлені ви як організація, проєкт, ініціатива чи окремі особи у співпраці
+                  з нами, в організації форумів, у проведенні у вас воркшопів або у наданні місця
+                  для екскурсій чи стажування?</span
                 >
               </p>
               <p class="mt-5 font-display text-brand-teal">
@@ -736,13 +633,12 @@
               </h3>
               <p class="mt-3 text-slate-600 text-[15px] leading-relaxed">
                 <span data-lang="de"
-                  >Hast du Lust, bei den Workshops, Austauschrunden,
-                  Exkursionen und Werkstätten dabei zu sein und selbst
-                  Projekte zu entwickeln?</span
+                  >Hast du Lust, bei den Workshops, Austauschrunden, Exkursionen und Werkstätten
+                  dabei zu sein und selbst Projekte zu entwickeln?</span
                 >
                 <span data-lang="uk"
-                  >Чи хочеш ти взяти участь у воркшопах, форумах, екскурсіях
-                  та майстернях і самостійно розробляти проекти?</span
+                  >Чи хочеш ти взяти участь у воркшопах, форумах, екскурсіях та майстернях і
+                  самостійно розробляти проекти?</span
                 >
               </p>
               <p class="mt-5 font-display text-brand-teal">
@@ -752,23 +648,21 @@
             </div>
           </div>
 
-          <p
-            class="mt-12 text-center text-sm text-slate-500 max-w-2xl mx-auto"
-          >
+          <p class="mt-12 text-center text-sm text-slate-500 max-w-2xl mx-auto">
             <span data-lang="de"
-              >Die Club-Sprachen sind Ukrainisch, Deutsch, Englisch und
-              alle, die für den guten Kontakt miteinander nützlich sind!</span
+              >Die Club-Sprachen sind Ukrainisch, Deutsch, Englisch und alle, die für den guten
+              Kontakt miteinander nützlich sind!</span
             >
             <span data-lang="uk"
-              >Мови клубу — українська, німецька, англійська та всі інші,
-              які допоможуть нам краще порозумітися!</span
+              >Мови клубу — українська, німецька, англійська та всі інші, які допоможуть нам краще
+              порозумітися!</span
             >
           </p>
         </div>
       </section>
 
       <!-- ================= KONTAKT ================= -->
-      <section id="kontakt" class="py-20 sm:py-28 scroll-mt-24">
+      <section id="kontakt" class="py-16 sm:py-20 scroll-mt-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-start">
           <div>
             <span class="eyebrow">
@@ -780,12 +674,12 @@
             </h2>
             <p class="mt-5 text-slate-600 leading-relaxed max-w-md">
               <span data-lang="de"
-                >Ob als <em>Peer</em>-Mentor*in, Kooperationspartner*in oder
-                Teilnehmender – wir freuen uns über jede Nachricht.</span
+                >Ob als <em>Peer</em>-Mentor*in, Kooperationspartner*in oder Teilnehmender – wir
+                freuen uns über jede Nachricht.</span
               >
               <span data-lang="uk"
-                >Як <em>peer</em>-ментор чи менторка, партнер чи учасник — ми
-                радіємо кожному повідомленню.</span
+                >Як <em>peer</em>-ментор чи менторка, партнер чи учасник — ми радіємо кожному
+                повідомленню.</span
               >
             </p>
 
@@ -794,21 +688,52 @@
                 href="mailto:nikolenko@verband-binationaler.de"
                 class="flex items-center gap-3 font-medium text-brand-navy hover:text-brand-blue"
               >
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/><path d="m3.5 6 8.5 6L20.5 6"/></svg>
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal shrink-0"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11Z"
+                    />
+                    <path d="m3.5 6 8.5 6L20.5 6" />
+                  </svg>
                 </span>
                 nikolenko@verband-binationaler.de
               </a>
               <div class="flex items-center gap-3 text-slate-600">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal shrink-0"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
                 </span>
                 <span>Verband binationaler Familien und Partnerschaften, Leipzig</span>
               </div>
             </div>
           </div>
 
-          <form class="rounded-3xl bg-white ring-1 ring-slate-200 shadow-xl p-7 sm:p-8 space-y-5" data-static-form>
+          <form
+            class="rounded-3xl bg-white ring-1 ring-slate-200 shadow-xl p-7 sm:p-8 space-y-5"
+            data-static-form
+          >
             <div>
               <label class="text-sm font-medium text-brand-navy" for="name">
                 <span data-lang="de">Name</span><span data-lang="uk">Ім'я</span>
@@ -825,15 +750,26 @@
               <label class="text-sm font-medium text-brand-navy" for="message">
                 <span data-lang="de">Nachricht</span><span data-lang="uk">Повідомлення</span>
               </label>
-              <textarea id="message" name="message" rows="4" class="form-input resize-none" required></textarea>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                class="form-input resize-none"
+                required
+              ></textarea>
             </div>
-            <button type="submit" class="btn-pill w-full justify-center bg-brand-navy text-white hover:bg-brand-indigo">
+            <button
+              type="submit"
+              class="btn-pill w-full justify-center bg-brand-navy text-white hover:bg-brand-indigo"
+            >
               <span data-lang="de">Nachricht senden</span
               ><span data-lang="uk">Надіслати повідомлення</span>
             </button>
             <p class="text-xs text-slate-400 text-center">
               <span data-lang="de">Öffnet dein E-Mail-Programm mit vorausgefüllter Nachricht.</span>
-              <span data-lang="uk">Відкриває твою поштову програму з уже заповненим повідомленням.</span>
+              <span data-lang="uk"
+                >Відкриває твою поштову програму з уже заповненим повідомленням.</span
+              >
             </p>
           </form>
         </div>
@@ -847,8 +783,14 @@
           <div>
             <img src="/src/assets/logo-color.svg" alt="Club Nova LiTerra" class="h-11 w-auto" />
             <p class="mt-4 text-sm text-slate-500 max-w-sm leading-relaxed">
-              <span data-lang="de">Diese Maßnahme wird mitfinanziert mit Steuermitteln auf Grundlage des vom Sächsischen Landtag beschlossenen Haushaltes.</span>
-              <span data-lang="uk">Цей захід співфінансується за рахунок податкових надходжень на підставі бюджету, затвердженого Саксонським ландтагом.</span>
+              <span data-lang="de"
+                >Diese Maßnahme wird mitfinanziert mit Steuermitteln auf Grundlage des vom
+                Sächsischen Landtag beschlossenen Haushaltes.</span
+              >
+              <span data-lang="uk"
+                >Цей захід співфінансується за рахунок податкових надходжень на підставі бюджету,
+                затвердженого Саксонським ландтагом.</span
+              >
             </p>
           </div>
 
@@ -857,10 +799,33 @@
               <span data-lang="de">Navigation</span><span data-lang="uk">Навігація</span>
             </p>
             <ul class="space-y-2 text-sm text-slate-600">
-              <li><a class="hover:text-brand-blue" href="#projekt"><span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span></a></li>
-              <li><a class="hover:text-brand-blue" href="#aktuelles"><span data-lang="de">Aktuelles</span><span data-lang="uk">Актуальне</span></a></li>
-              <li><a class="hover:text-brand-blue" href="#mitmachen"><span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span></a></li>
-              <li><a class="hover:text-brand-blue" href="#kontakt"><span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span></a></li>
+              <li>
+                <a class="hover:text-brand-blue" href="#projekt"
+                  ><span data-lang="de">Über das Projekt</span
+                  ><span data-lang="uk">Про проєкт</span></a
+                >
+              </li>
+              <li>
+                <a class="hover:text-brand-blue" href="#angebote"
+                  ><span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span></a
+                >
+              </li>
+              <li>
+                <a class="hover:text-brand-blue" href="#announcements"
+                  ><span data-lang="de">Ankündigungen</span
+                  ><span data-lang="uk">Оголошення</span></a
+                >
+              </li>
+              <li>
+                <a class="hover:text-brand-blue" href="#mitmachen"
+                  ><span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span></a
+                >
+              </li>
+              <li>
+                <a class="hover:text-brand-blue" href="#kontakt"
+                  ><span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span></a
+                >
+              </li>
             </ul>
           </nav>
         </div>
@@ -883,14 +848,46 @@
           </div>
         </div>
 
-        <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center sm:justify-between text-xs text-slate-400">
+        <div
+          class="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center sm:justify-between text-xs text-slate-400"
+        >
           <p>Copyright © 2026 Verband binationaler Familien und Partnerschaften Leipzig</p>
           <div class="flex flex-wrap gap-x-5 gap-y-2">
-            <a class="hover:text-brand-blue" href="https://binational-leipzig.de/impressum/" target="_blank" rel="noopener">Impressum</a>
-            <a class="hover:text-brand-blue" href="https://binational-leipzig.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
-            <a class="hover:text-brand-blue" href="https://binational-leipzig.de/datenschutz/" target="_blank" rel="noopener">Cookie-Präferenzen</a>
-            <a class="hover:text-brand-blue" href="https://binational-leipzig.de/barrierefreiheitserklaerung/" target="_blank" rel="noopener">Barrierefreiheitserklärung</a>
-            <a class="hover:text-brand-blue" href="https://binational-leipzig.de/agb/" target="_blank" rel="noopener">Allgemeine Geschäftsbedingungen</a>
+            <a
+              class="hover:text-brand-blue"
+              href="https://binational-leipzig.de/impressum/"
+              target="_blank"
+              rel="noopener"
+              >Impressum</a
+            >
+            <a
+              class="hover:text-brand-blue"
+              href="https://binational-leipzig.de/datenschutz/"
+              target="_blank"
+              rel="noopener"
+              >Datenschutz</a
+            >
+            <a
+              class="hover:text-brand-blue"
+              href="https://binational-leipzig.de/datenschutz/"
+              target="_blank"
+              rel="noopener"
+              >Cookie-Präferenzen</a
+            >
+            <a
+              class="hover:text-brand-blue"
+              href="https://binational-leipzig.de/barrierefreiheitserklaerung/"
+              target="_blank"
+              rel="noopener"
+              >Barrierefreiheitserklärung</a
+            >
+            <a
+              class="hover:text-brand-blue"
+              href="https://binational-leipzig.de/agb/"
+              target="_blank"
+              rel="noopener"
+              >Allgemeine Geschäftsbedingungen</a
+            >
           </div>
         </div>
       </div>
