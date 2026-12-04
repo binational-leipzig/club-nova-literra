@@ -126,9 +126,10 @@ const kind = (event) => /* HTML */ `
 `
 
 function renderHeroEvent() {
+  if (!heroEvent) return
   const record = occurrences.find((record) => record.date >= todayKey())
   const allEvents = /* HTML */ `
-    <a class="event-primary" href="#events-title" data-show-events>${text().allEvents}</a>
+    <a class="event-primary" href="/events/">${text().allEvents}</a>
   `
   const label = /* HTML */ `
     <p id="hero-event-label" class="eyebrow">${text().nearestEvent}</p>
@@ -248,7 +249,7 @@ function eventRow(record, compact = false) {
           </button>
           ${date >= todayKey()
             ? /* HTML */ `
-                <a class="event-primary" href="#kontakt">
+                <a class="event-primary" href="/#kontakt">
                   ${text().signup}
                   <span class="sr-only">: ${escape(content.cardTitle)}</span>
                 </a>
@@ -271,7 +272,7 @@ function emptyState(past = false) {
                   <p>${text().welcome}</p>
                 `
               : ''}
-            <a class="event-primary" href="#mitmachen">${text().join}</a>
+            <a class="event-primary" href="/#mitmachen">${text().join}</a>
           `
         : ''}
     </div>
@@ -449,7 +450,13 @@ function calendar() {
                 </ul>
               `
             : /* HTML */ `
-                <p class="calendar-empty">${state.day ? text().dayEmpty : state.period === 'past' ? text().monthPastEmpty : text().monthEmpty}</p>
+                <p class="calendar-empty">
+                  ${state.day
+                    ? text().dayEmpty
+                    : state.period === 'past'
+                      ? text().monthPastEmpty
+                      : text().monthEmpty}
+                </p>
               `}
         </section>
       </div>
@@ -459,7 +466,7 @@ function calendar() {
 }
 
 function updateSwitches() {
-  hub.querySelectorAll('.event-switch').forEach((group) => {
+  hub?.querySelectorAll('.event-switch').forEach((group) => {
     const active = group.querySelector('button[aria-selected="true"], button[aria-pressed="true"]')
     group.style.setProperty('--switch-left', `${active.offsetLeft}px`)
     group.style.setProperty('--switch-width', `${active.offsetWidth}px`)
@@ -467,9 +474,10 @@ function updateSwitches() {
 }
 
 const switchSizes = new ResizeObserver(updateSwitches)
-hub.querySelectorAll('.event-switch').forEach((group) => switchSizes.observe(group))
+hub?.querySelectorAll('.event-switch').forEach((group) => switchSizes.observe(group))
 
 function renderPanel() {
+  if (!hub) return
   const mode = state.view === 'calendar' ? 'calendar' : 'list'
   pagination.hidden = true
   hub.querySelectorAll('[data-mode]').forEach((button) => {
@@ -522,6 +530,7 @@ singleColumn.addEventListener('change', () => {
 })
 
 function renderAnnouncements() {
+  if (!notices) return
   notices.innerHTML = announcements
     .map(
       (item) => /* HTML */ `
@@ -591,7 +600,7 @@ function renderDetails(record) {
     )
     .join('')
   contact.hidden = !record.announcement && record.date < todayKey()
-  contact.href = record.announcement ? item.contact.href : '#kontakt'
+  contact.href = record.announcement ? item.contact.href : '/#kontakt'
   contact.textContent = record.announcement ? item.contact[state.language] : text().signup
   document.getElementById('event-contact-note').hidden = contact.hidden
   document.getElementById('event-contact-note').textContent = text().contactHint
@@ -635,16 +644,9 @@ function moveMonth(step) {
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest?.(
-    '[data-details], [data-mode], [data-view], [data-type-filter], [data-calendar-step], [data-calendar-today], [data-jump-date], [data-day], [data-events-more], [data-events-collapse], [data-show-events]',
+    '[data-details], [data-mode], [data-view], [data-type-filter], [data-calendar-step], [data-calendar-today], [data-jump-date], [data-day], [data-events-more], [data-events-collapse]',
   )
   if (!button) return
-  if (button.hasAttribute('data-show-events')) {
-    state.view = state.period = 'upcoming'
-    state.type = 'all'
-    state.extra = 0
-    renderPanel()
-    return
-  }
   if (button.hasAttribute('data-details')) {
     state.record = records.get(button.dataset.details)
     if (!state.record) return
@@ -698,7 +700,7 @@ document.addEventListener('click', (event) => {
     panel.querySelector('[data-calendar-today]')?.focus({ preventScroll: true })
 })
 
-hub.addEventListener('keydown', (event) => {
+hub?.addEventListener('keydown', (event) => {
   const tab = event.target.closest('.event-switch button')
   if (tab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
     event.preventDefault()

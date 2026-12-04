@@ -8,8 +8,22 @@ import { renderEvents } from './events.js'
 --------------------------------------------------------- */
 const LANG_KEY = 'cnl-lang'
 const root = document.documentElement
+const eventsPage = root.dataset.page === 'events'
 const langToggle = document.getElementById('lang-toggle')
 const thumb = langToggle?.querySelector('[data-thumb]')
+
+if (
+  !eventsPage &&
+  (location.pathname === '/events' ||
+    ['#events-title', '#aktuelles', '#kalender'].includes(location.hash))
+) {
+  location.replace(`/events/${location.search}${location.hash}`)
+}
+if (eventsPage) {
+  document.querySelectorAll('a[href="/events/"]').forEach((link) => {
+    link.setAttribute('aria-current', 'page')
+  })
+}
 
 function applyLang(lang) {
   root.setAttribute('data-active-lang', lang)
@@ -18,6 +32,9 @@ function applyLang(lang) {
     thumb.style.transform = lang === 'uk' ? 'translateX(100%)' : 'translateX(0)'
   }
   langToggle?.setAttribute('aria-pressed', lang === 'uk' ? 'true' : 'false')
+  if (eventsPage) {
+    document.title = `${lang === 'uk' ? 'Заходи' : 'Veranstaltungen'} — Club Nova LiTerra`
+  }
   renderEvents(lang)
   localStorage.setItem(LANG_KEY, lang)
 }
@@ -37,7 +54,7 @@ const header = document.getElementById('site-header')
 const logoImg = header?.querySelector('[data-logo]')
 
 function updateHeader() {
-  const scrolled = window.scrollY > 40
+  const scrolled = eventsPage || window.scrollY > 40
   header?.setAttribute('data-scrolled', scrolled ? 'true' : 'false')
   if (logoImg) {
     const target = scrolled ? logoColorUrl : logoWhiteUrl

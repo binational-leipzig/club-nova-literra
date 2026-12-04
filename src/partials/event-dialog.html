@@ -1,0 +1,32 @@
+<dialog id="event-dialog" aria-labelledby="event-title" aria-describedby="event-description">
+  <form method="dialog" class="event-dialog-actions flex justify-end">
+    <button class="event-control" autofocus>
+      <span data-lang="de">Schließen</span><span data-lang="uk">Закрити</span>
+    </button>
+  </form>
+  <div id="event-dialog-body" class="event-dialog-body" tabindex="0">
+    <p class="mb-4"><span class="event-label" data-event-status></span></p>
+    <time class="font-semibold text-brand-blue"></time>
+    <h3 id="event-title" class="font-display mt-3 text-2xl text-brand-navy"></h3>
+    <p
+      id="event-description"
+      class="mt-4 text-slate-600 leading-relaxed"
+      data-event-description
+    ></p>
+    <dl class="event-meta" data-event-meta></dl>
+    <a
+      id="event-contact"
+      href="/#kontakt"
+      class="btn-pill mt-6 bg-brand-navy text-white hover:bg-brand-indigo"
+      hidden
+    ></a>
+    <p id="event-contact-note" class="event-mail-note"></p>
+    <section
+      id="event-gallery"
+      class="event-gallery"
+      aria-labelledby="event-gallery-title"
+      hidden
+    ></section>
+    <div id="event-media" class="event-media"></div>
+  </div>
+</dialog>

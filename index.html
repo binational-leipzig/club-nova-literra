@@ -18,114 +18,7 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body class="antialiased">
-    <svg class="social-icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <symbol id="icon-instagram" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" />
-        </symbol>
-        <symbol id="icon-telegram" viewBox="0 0 24 24">
-          <path d="m21.5 3.5-3.4 16.1c-.2 1.1-.9 1.4-1.8.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3L17.6 6c.4-.4-.1-.6-.6-.3L5.1 13.2 0 11.6c-1.1-.3-1.1-1.1.2-1.6L20 2.4c.9-.3 1.7.2 1.5 1.1Z" transform="translate(1 0) scale(.96)" fill="currentColor" />
-        </symbol>
-      </defs>
-    </svg>
-    <!-- Skip link -->
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-brand-navy focus:px-4 focus:py-2 focus:rounded-lg"
-      >Zum Inhalt springen</a
-    >
-
-    <!-- ================= HEADER ================= -->
-    <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
-      <div class="header-bar mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between h-20">
-        <a href="#top" class="flex items-center gap-3 shrink-0">
-          <img src="/src/assets/logo-white.svg" alt="Club Nova LiTerra" class="w-auto" data-logo />
-        </a>
-
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 font-semibold text-base xl:text-lg">
-          <a class="nav-link" href="#projekt">
-            <span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span>
-          </a>
-          <a class="nav-link" href="#events-title">
-            <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
-          </a>
-          <a class="nav-link" href="#mitmachen">
-            <span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span>
-          </a>
-          <a class="nav-link" href="#kontakt">
-            <span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span>
-          </a>
-        </nav>
-
-        <div class="flex items-center gap-3">
-          <button
-            id="lang-toggle"
-            type="button"
-            class="lang-toggle-track relative flex items-center h-9 w-[104px] rounded-full bg-white/15 ring-1 ring-inset ring-white/30 text-xs font-semibold overflow-hidden"
-            aria-label="Sprache wechseln / Змінити мову"
-          >
-            <span
-              class="lang-toggle-thumb absolute top-1 left-1 h-7 w-[48px] rounded-full bg-brand-mint"
-              data-thumb
-            ></span>
-            <span class="relative z-10 w-1/2 text-center">DE</span>
-            <span class="relative z-10 w-1/2 text-center">UKR</span>
-          </button>
-
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            class="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full bg-white/15 ring-1 ring-inset ring-white/30"
-            aria-label="Menü öffnen"
-            aria-expanded="false"
-          >
-            <svg
-              class="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            >
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile nav panel -->
-      <div
-        id="mobile-menu"
-        class="lg:hidden hidden mx-4 mb-4 rounded-2xl bg-brand-navy text-white shadow-xl overflow-hidden"
-      >
-        <nav class="flex flex-col p-2 font-medium">
-          <a class="mobile-nav-link" href="#projekt">
-            <span data-lang="de">Über das Projekt</span><span data-lang="uk">Про проєкт</span>
-          </a>
-          <a class="mobile-nav-link" href="#events-title">
-            <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
-          </a>
-          <a class="mobile-nav-link" href="#mitmachen">
-            <span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span>
-          </a>
-          <a class="mobile-nav-link" href="#kontakt">
-            <span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span>
-          </a>
-          <div class="social-links mobile-social-links">
-            <a class="social-link" href="https://www.instagram.com/clubnovaliterra/" target="_blank" rel="noopener noreferrer">
-              <span class="social-link-icon"><svg aria-hidden="true"><use href="#icon-instagram" /></svg></span>
-              <span>Instagram</span>
-            </a>
-            <a class="social-link" href="https://t.me/Club_Nova_LiTerra" target="_blank" rel="noopener noreferrer">
-              <span class="social-link-icon"><svg aria-hidden="true"><use href="#icon-telegram" /></svg></span>
-              <span>Telegram</span>
-            </a>
-          </div>
-        </nav>
-      </div>
-    </header>
+    <!-- layout:header -->
 
     <main id="main">
       <div id="top"></div>
@@ -173,11 +66,23 @@
             </p>
 
             <div class="social-links hero-social-links">
-              <a class="btn-pill hero-social-button hero-social-instagram" href="https://www.instagram.com/clubnovaliterra/" target="_blank" rel="noopener noreferrer">
-                <svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#icon-instagram" /></svg>
+              <a
+                class="btn-pill hero-social-button hero-social-instagram"
+                href="https://www.instagram.com/clubnovaliterra/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="w-5 h-5 shrink-0" aria-hidden="true">
+                  <use href="#icon-instagram" />
+                </svg>
                 <span>Instagram</span>
               </a>
-              <a class="btn-pill hero-social-button hero-social-telegram" href="https://t.me/Club_Nova_LiTerra" target="_blank" rel="noopener noreferrer">
+              <a
+                class="btn-pill hero-social-button hero-social-telegram"
+                href="https://t.me/Club_Nova_LiTerra"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#icon-telegram" /></svg>
                 <span>Telegram</span>
               </a>
@@ -289,7 +194,7 @@
         </p>
       </div>
 
-      <!-- ================= EVENTS ================= -->
+      <!-- ================= ANGEBOTE ================= -->
       <section id="angebote" class="scroll-mt-24" aria-labelledby="offers-title">
         <div
           class="relative py-20 sm:py-28 bg-[url('/src/assets/topo-bg.jpg')] bg-cover bg-center text-white overflow-hidden"
@@ -364,169 +269,16 @@
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-        <div id="events-hub" class="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-20">
-          <span id="aktuelles" class="block scroll-mt-28" aria-hidden="true"></span>
-          <span id="kalender" class="block scroll-mt-28" aria-hidden="true"></span>
-          <div class="events-heading">
-            <div>
-              <span class="eyebrow">Club Nova LiTerra</span>
-              <h2
-                id="events-title"
-                class="font-display mt-4 text-2xl sm:text-3xl text-brand-navy"
-                tabindex="-1"
-              >
-                <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
-              </h2>
-              <p class="events-intro">
-                <span data-lang="de"
-                  >Workshops, Austausch, Exkursionen, Praktika und Werkstätten — komm dazu oder
-                  gestalte mit.</span
-                >
-                <span data-lang="uk"
-                  >Воркшопи, зустрічі, екскурсії, стажування та майстерні — приходь або створюй
-                  разом з нами.</span
-                >
-              </p>
-            </div>
-          </div>
-          <div class="events-toolbar">
-            <div class="event-filter-switches">
-              <div id="events-period-filter" class="event-switch" role="group" aria-label="Zeitraum / Період">
-                <span class="event-switch-thumb" aria-hidden="true"></span>
-                <button type="button" data-view="upcoming" aria-pressed="true" aria-controls="events-panel">
-                  <span data-lang="de">Demnächst</span><span data-lang="uk">Майбутні</span>
-                </button>
-                <button type="button" data-view="past" aria-pressed="false" aria-controls="events-panel">
-                  <span data-lang="de">Vergangen</span><span data-lang="uk">Минулі</span>
-                </button>
-              </div>
-              <div id="events-type-filter" class="event-switch event-type-switch" role="group" aria-label="Veranstaltungsart / Тип подій">
-                <span class="event-switch-thumb" aria-hidden="true"></span>
-                <button type="button" data-type-filter="all" aria-pressed="true" aria-controls="events-panel">
-                  <span data-lang="de">Alle</span><span data-lang="uk">Усі події</span>
-                </button>
-                <button type="button" data-type-filter="activity" aria-pressed="false" aria-controls="events-panel">
-                  <span data-lang="de">Für alle</span><span data-lang="uk">Для всіх</span>
-                </button>
-                <button type="button" data-type-filter="planning" aria-pressed="false" aria-controls="events-panel">
-                  <span data-lang="de">Fürs Orga-Team</span><span data-lang="uk">Для організаторів</span>
-                </button>
-              </div>
-            </div>
-            <div class="events-tabs event-switch" role="tablist" aria-label="Ansicht / Вигляд">
-              <span class="event-switch-thumb" aria-hidden="true"></span>
-              <button
-                id="events-tab-list"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="events-panel"
-                data-mode="list"
-              >
-                <span data-lang="de">Liste</span><span data-lang="uk">Список</span>
-              </button>
-              <button
-                id="events-tab-calendar"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="events-panel"
-                tabindex="-1"
-                data-mode="calendar"
-              >
-                <span data-lang="de">Kalender</span><span data-lang="uk">Календар</span>
-              </button>
-            </div>
-          </div>
-          <p id="planning-intro" class="planning-intro" hidden>
-            <span data-lang="de"
-              >Besprich Ideen und gestalte die nächsten Veranstaltungen mit — auch wenn du zum
-              ersten Mal dabei bist.</span
-            >
-            <span data-lang="uk"
-              >Обговорюємо ідеї та готуємо наступні події. Долучайся, навіть якщо ти вперше в
-              клубі.</span
-            >
-          </p>
-          <div
-            id="events-panel"
-            class="events-panel"
-            role="tabpanel"
-            aria-labelledby="events-tab-list"
-            tabindex="0"
-          ></div>
-          <div id="events-pagination" class="events-pagination" hidden>
-            <p
-              class="event-note"
-              data-events-count
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            ></p>
-            <div class="events-pagination-actions">
-              <button
-                type="button"
-                class="event-primary"
-                data-events-more
-                aria-controls="events-panel"
-              >
-                <span data-lang="de">Mehr anzeigen</span><span data-lang="uk">Показати ще</span>
-              </button>
-              <button
-                type="button"
-                class="event-text-button"
-                data-events-collapse
-                aria-controls="events-panel"
-                hidden
-              >
-                <span data-lang="de">Weniger anzeigen</span><span data-lang="uk">Згорнути</span>
-              </button>
-            </div>
-          </div>
-          <p id="events-footnote" class="events-footnote"></p>
-          <noscript
-            ><p class="mt-4 text-slate-600">
-              Bitte aktiviere JavaScript / Увімкни JavaScript, щоб переглянути події.
-            </p></noscript
-          >
-          <dialog
-            id="event-dialog"
-            aria-labelledby="event-title"
-            aria-describedby="event-description"
-          >
-            <form method="dialog" class="event-dialog-actions flex justify-end">
-              <button class="event-control" autofocus>
-                <span data-lang="de">Schließen</span><span data-lang="uk">Закрити</span>
-              </button>
-            </form>
-            <div id="event-dialog-body" class="event-dialog-body" tabindex="0">
-              <p class="mb-4"><span class="event-label" data-event-status></span></p>
-              <time class="font-semibold text-brand-blue"></time>
-              <h3 id="event-title" class="font-display mt-3 text-2xl text-brand-navy"></h3>
-              <p
-                id="event-description"
-                class="mt-4 text-slate-600 leading-relaxed"
-                data-event-description
-              ></p>
-              <dl class="event-meta" data-event-meta></dl>
+            <div class="mt-10 flex justify-center">
               <a
-                id="event-contact"
-                href="#kontakt"
-                class="btn-pill mt-6 bg-brand-navy text-white hover:bg-brand-indigo"
-                hidden
-              ></a>
-              <p id="event-contact-note" class="event-mail-note"></p>
-              <section
-                id="event-gallery"
-                class="event-gallery"
-                aria-labelledby="event-gallery-title"
-                hidden
-              ></section>
-              <div id="event-media" class="event-media"></div>
+                href="/events/"
+                class="btn-pill min-h-14 justify-center bg-brand-mint px-8 py-4 text-base text-center text-brand-navy hover:bg-brand-mint-dark sm:text-lg"
+              >
+                <span data-lang="de">Zu den Veranstaltungen</span>
+                <span data-lang="uk">Перейти до подій</span>
+              </a>
             </div>
-          </dialog>
+          </div>
         </div>
       </section>
 
@@ -537,8 +289,8 @@
         aria-labelledby="join-title"
       >
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
-          <div class="max-w-2xl mx-auto text-center">
-            <h2 id="join-title" class="font-display text-2xl sm:text-3xl text-brand-teal">
+          <div class="max-w-2xl">
+            <h2 id="join-title" class="eyebrow">
               <span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span>
             </h2>
             <p class="events-intro">
@@ -716,12 +468,26 @@
               </address>
             </div>
             <div class="social-links contact-social-links">
-              <a class="social-link" href="https://www.instagram.com/clubnovaliterra/" target="_blank" rel="noopener noreferrer">
-                <span class="social-link-icon"><svg aria-hidden="true"><use href="#icon-instagram" /></svg></span>
+              <a
+                class="social-link"
+                href="https://www.instagram.com/clubnovaliterra/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="social-link-icon"
+                  ><svg aria-hidden="true"><use href="#icon-instagram" /></svg
+                ></span>
                 <span>Instagram</span>
               </a>
-              <a class="social-link" href="https://t.me/Club_Nova_LiTerra" target="_blank" rel="noopener noreferrer">
-                <span class="social-link-icon"><svg aria-hidden="true"><use href="#icon-telegram" /></svg></span>
+              <a
+                class="social-link"
+                href="https://t.me/Club_Nova_LiTerra"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="social-link-icon"
+                  ><svg aria-hidden="true"><use href="#icon-telegram" /></svg
+                ></span>
                 <span>Telegram</span>
               </a>
             </div>
@@ -773,115 +539,8 @@
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-white border-t border-slate-200">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12">
-        <div class="grid md:grid-cols-2 gap-10 items-start">
-          <div>
-            <img src="/src/assets/logo-color.svg" alt="Club Nova LiTerra" class="h-11 w-auto" />
-            <p class="mt-4 text-sm text-slate-500 max-w-sm leading-relaxed">
-              <span data-lang="de"
-                >Diese Maßnahme wird mitfinanziert mit Steuermitteln auf Grundlage des vom
-                Sächsischen Landtag beschlossenen Haushaltes.</span
-              >
-              <span data-lang="uk"
-                >Цей захід співфінансується за рахунок податкових надходжень на підставі бюджету,
-                затвердженого Саксонським ландтагом.</span
-              >
-            </p>
-          </div>
+    <!-- layout:event-dialog -->
 
-          <nav class="md:justify-self-end">
-            <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">
-              <span data-lang="de">Navigation</span><span data-lang="uk">Навігація</span>
-            </p>
-            <ul class="space-y-2 text-sm text-slate-600">
-              <li>
-                <a class="hover:text-brand-blue" href="#projekt"
-                  ><span data-lang="de">Über das Projekt</span
-                  ><span data-lang="uk">Про проєкт</span></a
-                >
-              </li>
-              <li>
-                <a class="hover:text-brand-blue" href="#events-title"
-                  ><span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span></a
-                >
-              </li>
-              <li>
-                <a class="hover:text-brand-blue" href="#mitmachen"
-                  ><span data-lang="de">Mitmachen</span><span data-lang="uk">Долучитися</span></a
-                >
-              </li>
-              <li>
-                <a class="hover:text-brand-blue" href="#kontakt"
-                  ><span data-lang="de">Kontakt</span><span data-lang="uk">Контакти</span></a
-                >
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <div class="mt-12">
-          <p class="text-xs text-slate-400">
-            <span data-lang="de">Gefördert durch:</span><span data-lang="uk">За підтримки:</span>
-          </p>
-          <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <img
-              src="/src/assets/gefoerdert_durch.png"
-              alt="Integration Sachsen, Staatsministerium für Soziales, Gesundheit und gesellschaftlichen Zusammenhalt, Freistaat Sachsen"
-              class="h-10 w-auto"
-            />
-            <img
-              src="/src/assets/funder-vbfp.png"
-              alt="Verband binationaler Familien und Partnerschaften"
-              class="h-12 w-auto"
-            />
-          </div>
-        </div>
-
-        <div
-          class="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center sm:justify-between text-xs text-slate-400"
-        >
-          <p>Copyright © 2026 Verband binationaler Familien und Partnerschaften Leipzig</p>
-          <div class="flex flex-wrap gap-x-5 gap-y-2">
-            <a
-              class="hover:text-brand-blue"
-              href="https://binational-leipzig.de/impressum/"
-              target="_blank"
-              rel="noopener"
-              >Impressum</a
-            >
-            <a
-              class="hover:text-brand-blue"
-              href="https://binational-leipzig.de/datenschutz/"
-              target="_blank"
-              rel="noopener"
-              >Datenschutz</a
-            >
-            <a
-              class="hover:text-brand-blue"
-              href="https://binational-leipzig.de/datenschutz/"
-              target="_blank"
-              rel="noopener"
-              >Cookie-Präferenzen</a
-            >
-            <a
-              class="hover:text-brand-blue"
-              href="https://binational-leipzig.de/barrierefreiheitserklaerung/"
-              target="_blank"
-              rel="noopener"
-              >Barrierefreiheitserklärung</a
-            >
-            <a
-              class="hover:text-brand-blue"
-              href="https://binational-leipzig.de/agb/"
-              target="_blank"
-              rel="noopener"
-              >Allgemeine Geschäftsbedingungen</a
-            >
-          </div>
-        </div>
-      </div>
-    </footer>
+    <!-- layout:footer -->
   </body>
 </html>

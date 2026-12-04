@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de" data-active-lang="de" data-page="events">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/logo-color.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Veranstaltungen, Workshops und Treffen im Club Nova LiTerra — alle Termine und Fotos vergangener Treffen."
+    />
+    <title>Veranstaltungen — Club Nova LiTerra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="antialiased">
+    <!-- layout:header -->
+    <main id="main" class="events-page-main">
+      <div id="top"></div>
+      <section
+        id="events-hub"
+        class="mx-auto max-w-7xl px-5 sm:px-8 py-10 sm:py-14"
+        aria-labelledby="events-title"
+      >
+        <span id="aktuelles" class="block scroll-mt-28" aria-hidden="true"></span>
+        <span id="kalender" class="block scroll-mt-28" aria-hidden="true"></span>
+        <div class="events-heading">
+          <div>
+            <span class="eyebrow">Club Nova LiTerra</span>
+            <h1
+              id="events-title"
+              class="font-display mt-4 text-3xl sm:text-4xl text-brand-navy"
+              tabindex="-1"
+            >
+              <span data-lang="de">Veranstaltungen</span><span data-lang="uk">Заходи</span>
+            </h1>
+            <p class="events-intro">
+              <span data-lang="de"
+                >Workshops, Austausch, Exkursionen, Praktika und Werkstätten — komm dazu oder
+                gestalte mit.</span
+              >
+              <span data-lang="uk"
+                >Воркшопи, зустрічі, екскурсії, стажування та майстерні — приходь або створюй разом
+                з нами.</span
+              >
+            </p>
+          </div>
+        </div>
+        <div class="events-toolbar">
+          <div class="event-filter-switches">
+            <div
+              id="events-period-filter"
+              class="event-switch"
+              role="group"
+              aria-label="Zeitraum / Період"
+            >
+              <span class="event-switch-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                data-view="upcoming"
+                aria-pressed="true"
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Demnächst</span><span data-lang="uk">Майбутні</span>
+              </button>
+              <button
+                type="button"
+                data-view="past"
+                aria-pressed="false"
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Vergangen</span><span data-lang="uk">Минулі</span>
+              </button>
+            </div>
+            <div
+              id="events-type-filter"
+              class="event-switch event-type-switch"
+              role="group"
+              aria-label="Veranstaltungsart / Тип подій"
+            >
+              <span class="event-switch-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                data-type-filter="all"
+                aria-pressed="true"
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Alle</span><span data-lang="uk">Усі події</span>
+              </button>
+              <button
+                type="button"
+                data-type-filter="activity"
+                aria-pressed="false"
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Für alle</span><span data-lang="uk">Для всіх</span>
+              </button>
+              <button
+                type="button"
+                data-type-filter="planning"
+                aria-pressed="false"
+                aria-controls="events-panel"
+              >
+                <span data-lang="de">Fürs Orga-Team</span
+                ><span data-lang="uk">Для організаторів</span>
+              </button>
+            </div>
+          </div>
+          <div class="events-tabs event-switch" role="tablist" aria-label="Ansicht / Вигляд">
+            <span class="event-switch-thumb" aria-hidden="true"></span>
+            <button
+              id="events-tab-list"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="events-panel"
+              data-mode="list"
+            >
+              <span data-lang="de">Liste</span><span data-lang="uk">Список</span>
+            </button>
+            <button
+              id="events-tab-calendar"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="events-panel"
+              tabindex="-1"
+              data-mode="calendar"
+            >
+              <span data-lang="de">Kalender</span><span data-lang="uk">Календар</span>
+            </button>
+          </div>
+        </div>
+        <p id="planning-intro" class="planning-intro" hidden>
+          <span data-lang="de"
+            >Besprich Ideen und gestalte die nächsten Veranstaltungen mit — auch wenn du zum ersten
+            Mal dabei bist.</span
+          >
+          <span data-lang="uk"
+            >Обговорюємо ідеї та готуємо наступні події. Долучайся, навіть якщо ти вперше в
+            клубі.</span
+          >
+        </p>
+        <div
+          id="events-panel"
+          class="events-panel"
+          role="tabpanel"
+          aria-labelledby="events-tab-list"
+          tabindex="0"
+        ></div>
+        <div id="events-pagination" class="events-pagination" hidden>
+          <p
+            class="event-note"
+            data-events-count
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+          <div class="events-pagination-actions">
+            <button
+              type="button"
+              class="event-primary"
+              data-events-more
+              aria-controls="events-panel"
+            >
+              <span data-lang="de">Mehr anzeigen</span><span data-lang="uk">Показати ще</span>
+            </button>
+            <button
+              type="button"
+              class="event-text-button"
+              data-events-collapse
+              aria-controls="events-panel"
+              hidden
+            >
+              <span data-lang="de">Weniger anzeigen</span><span data-lang="uk">Згорнути</span>
+            </button>
+          </div>
+        </div>
+        <p id="events-footnote" class="events-footnote"></p>
+        <noscript
+          ><p class="mt-4 text-slate-600">
+            Bitte aktiviere JavaScript / Увімкни JavaScript, щоб переглянути події.
+          </p></noscript
+        >
+      </section>
+    </main>
+    <!-- layout:event-dialog -->
+    <!-- layout:footer -->
+  </body>
+</html>
