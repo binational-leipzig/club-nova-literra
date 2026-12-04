@@ -3,72 +3,8 @@
 // repeatEveryDays expands a series until endDate; tentative applies to every date.
 // Announcements have no calendar date and are shown separately.
 // cover uses a poster from public/media/aktuelles without adding a video.
+// photos lists WebP filenames (without extension) from public/media/events/<event id>/.
 export const events = [
-  // Demo events: remove these two demo-* objects when the preview is no longer needed.
-  {
-    id: 'demo-conversation',
-    demo: true,
-    type: 'activity',
-    date: '2026-12-09',
-    time: '18:00–19:30',
-    venue: { de: 'Clubraum (Demo)', uk: 'Простір клубу (демо)' },
-    cover: { file: 'promo-club-nova-literra', portrait: true },
-    videos: [],
-    de: {
-      cardTitle: 'Demo: Gesprächsrunde',
-      title: 'Demo: Gesprächsrunde auf Deutsch und Ukrainisch',
-      summary: 'Neue Leute kennenlernen, Geschichten teilen und miteinander ins Gespräch kommen.',
-      description:
-        'Eine offene Gesprächsrunde für alle, die neue Menschen kennenlernen und sich auf Deutsch und Ukrainisch austauschen möchten. Dieser Eintrag zeigt nur das Design — es ist kein echter Termin.',
-      meta: [
-        ['Format', 'Offene Gesprächsrunde'],
-        ['Hinweis', 'Demotermin zur Vorschau des Designs.'],
-      ],
-    },
-    uk: {
-      cardTitle: 'Демо: розмовний клуб',
-      title: 'Демо: розмовний клуб українською та німецькою',
-      summary: 'Знайомимося, ділимося історіями та спілкуємося українською й німецькою.',
-      description:
-        'Відкрита зустріч для всіх, хто хоче познайомитися з новими людьми та поспілкуватися українською й німецькою. Це демонстраційний запис для перегляду дизайну, а не справжня подія.',
-      meta: [
-        ['Формат', 'Відкрита розмовна зустріч'],
-        ['Примітка', 'Демонстраційна подія для перегляду дизайну.'],
-      ],
-    },
-  },
-  {
-    id: 'demo-planning',
-    demo: true,
-    type: 'planning',
-    date: '2026-12-16',
-    time: '18:00–19:00',
-    venue: { de: 'Clubraum (Demo)', uk: 'Простір клубу (демо)' },
-    cover: { file: 'short-promo-nova-literra', portrait: true },
-    videos: [],
-    de: {
-      cardTitle: 'Demo: Wintertreffen gemeinsam planen',
-      title: 'Demo: Ideen für unsere nächsten Wintertreffen',
-      summary: 'Ideen für Workshops und Ausflüge sammeln — alle können mitgestalten.',
-      description:
-        'Bring deine Ideen für Workshops, Ausflüge und kreative Treffen mit. Wir überlegen gemeinsam, was wir umsetzen möchten. Du kannst auch beim ersten Besuch mitplanen. Dieser Eintrag zeigt nur das Design — es ist kein echter Termin.',
-      meta: [
-        ['Für wen', 'Alle, die Veranstaltungen mitgestalten möchten'],
-        ['Hinweis', 'Demotermin zur Vorschau des Designs.'],
-      ],
-    },
-    uk: {
-      cardTitle: 'Демо: плануємо зимові зустрічі',
-      title: 'Демо: разом плануємо наступні зимові зустрічі',
-      summary: 'Принось ідеї для воркшопів та екскурсій — долучитися може кожен.',
-      description:
-        'Обговорюємо ідеї для воркшопів, екскурсій і творчих зустрічей та разом обираємо, що втілити. Можна долучитися навіть уперше. Це демонстраційний запис для перегляду дизайну, а не справжня подія.',
-      meta: [
-        ['Для кого', 'Для всіх, хто хоче створювати події разом'],
-        ['Примітка', 'Демонстраційна подія для перегляду дизайну.'],
-      ],
-    },
-  },
   {
     date: '2027-01-21',
     endDate: '2027-12-31',
@@ -150,6 +86,24 @@ export const events = [
       },
     ],
     id: 'club-meeting',
+    photos: [
+      '01',
+      '02',
+      '04',
+      '05',
+      '07',
+      '10',
+      '11',
+      '13',
+      '15',
+      '16',
+      '17',
+      '18',
+      '21',
+      '26',
+      '33',
+      '35',
+    ],
     type: 'activity',
     time: '18:00–20:00',
     venue: {

@@ -1,12 +1,13 @@
 import { events, announcements } from './events-data.js'
+import { createEventGallery } from './event-gallery.js'
 import {
   addDays,
   calendarRows,
   dateKey,
   expandEvents,
-  filterOccurrences,
   overview,
   parseDate,
+  periodOccurrences,
   todayKey,
 } from './event-model.js'
 
@@ -24,21 +25,21 @@ const copy = {
       'Besprich Ideen und gestalte die nächsten Veranstaltungen mit — auch wenn du zum ersten Mal dabei bist.',
     join: 'Mitgestalten',
     nextEvents: 'Nächste Treffen',
+    pastEvents: 'Letzte Treffen',
     jump: 'Zum nächsten Termin',
+    jumpPast: 'Zum letzten Termin',
     previous: 'Zurück',
     next: 'Weiter',
     today: 'Heute',
     monthEvents: 'Termine in diesem Monat',
     monthEmpty:
       'In diesem Monat gibt es noch keine Termine. Die nächsten Treffen findest du in der Vorschau.',
+    monthPastEmpty: 'In diesem Monat gibt es keine vergangenen Veranstaltungen.',
     dayEmpty: 'An diesem Tag gibt es keine Veranstaltung.',
     contactHint: 'Zur Anmeldung schreib uns über den Kontaktbereich.',
     timezone: 'Uhrzeiten gelten für Leipzig.',
     show: 'Anzeigen',
     countLabel: 'Termine',
-    upcoming: 'Demnächst',
-    past: 'Vergangen',
-    all: 'Alle Formate',
     shown: (count, total) => `${count} von ${total} angezeigt`,
     nearestEvent: 'Nächste Veranstaltung',
     allEvents: 'Alle Veranstaltungen',
@@ -56,21 +57,21 @@ const copy = {
       'Обговорюємо ідеї та готуємо наступні події. Долучайся, навіть якщо ти вперше в клубі.',
     join: 'Долучитися до проєкту',
     nextEvents: 'Найближчі зустрічі',
+    pastEvents: 'Останні зустрічі',
     jump: 'До найближчої дати',
+    jumpPast: 'До останньої дати',
     previous: 'Назад',
     next: 'Далі',
     today: 'Сьогодні',
     monthEvents: 'Події цього місяця',
     monthEmpty:
       'Цього місяця подій поки немає. Найближчі зустрічі дивись у списку — вони можуть бути в іншому місяці.',
+    monthPastEmpty: 'Цього місяця минулих подій немає.',
     dayEmpty: 'Цього дня подій немає.',
     contactHint: 'Для запису напиши нам у розділі «Контакти».',
     timezone: 'Час вказано за Лейпцигом.',
     show: 'Показати',
     countLabel: 'Кількість подій',
-    upcoming: 'Майбутні',
-    past: 'Минулі',
-    all: 'Усі формати',
     shown: (count, total) => `Показано ${count} з ${total}`,
     nearestEvent: 'Найближча подія',
     allEvents: 'Усі події',
@@ -90,8 +91,8 @@ const singleColumn = window.matchMedia('(max-width: 959px)')
 const notices = document.getElementById('announcement-list')
 const dialog = document.getElementById('event-dialog')
 const media = document.getElementById('event-media')
+const gallery = createEventGallery(document.getElementById('event-gallery'))
 const contact = document.getElementById('event-contact')
-const filters = document.getElementById('event-filters')
 const now = parseDate(todayKey())
 const state = {
   language: 'de',
@@ -113,8 +114,13 @@ const format = (key, options = { day: 'numeric', month: 'long', year: 'numeric' 
   parseDate(key).toLocaleDateString(state.language === 'uk' ? 'uk-UA' : 'de-DE', options)
 const eventDate = (record) =>
   `${record.event.tentative ? `${text().tentative}: ` : ''}${format(record.date)}`
-const filtered = () => filterOccurrences(occurrences, state.type)
-const nextDates = () => filtered().filter((record) => record.date >= todayKey())
+const filtered = () => periodOccurrences(occurrences, state.period, todayKey(), state.type)
+const previewDates = () => {
+  const dates = filtered()
+  return state.period === 'past' ? dates.reverse() : dates
+}
+const previewHeading = () => (state.period === 'past' ? text().pastEvents : text().nextEvents)
+const previewJump = () => (state.period === 'past' ? text().jumpPast : text().jump)
 const kind = (event) => /* HTML */ `
   <span class="event-kind" data-type="${event.type}">${text()[event.type]}</span>
 `
@@ -265,22 +271,22 @@ function emptyState(past = false) {
                   <p>${text().welcome}</p>
                 `
               : ''}
-            <a class="event-primary" href="#announcements">${text().join}</a>
+            <a class="event-primary" href="#mitmachen">${text().join}</a>
           `
         : ''}
     </div>
   `
 }
 
-function upcomingPreview() {
-  const dates = nextDates().slice(0, 3)
+function calendarPreview() {
+  const dates = previewDates().slice(0, 3)
   return /* HTML */ `
     <aside class="calendar-upcoming" aria-labelledby="next-events-title">
-      <h3 id="next-events-title" class="font-display">${text().nextEvents}</h3>
+      <h3 id="next-events-title" class="font-display">${previewHeading()}</h3>
       ${dates.length
         ? /* HTML */ `
             <button type="button" class="event-primary" data-jump-date="${dates[0].date}">
-              ${text().jump}
+              ${previewJump()}
             </button>
             <ul class="next-events">
               ${dates
@@ -303,7 +309,7 @@ function upcomingPreview() {
                 .join('')}
             </ul>
           `
-        : emptyState()}
+        : emptyState(state.period === 'past')}
     </aside>
   `
 }
@@ -321,19 +327,19 @@ function calendar() {
       month: 'long',
       year: 'numeric',
     })
-  const first = nextDates()[0]
+  const first = previewDates()[0]
   const peek = first
     ? /* HTML */ `
         <div class="calendar-peek">
           <div>
-            <p class="event-note">${text().nextEvents}</p>
+            <p class="event-note">${previewHeading()}</p>
             <p>${eventDate(first)}</p>
           </div>
           <button
             type="button"
             class="event-primary"
             data-jump-date="${first.date}"
-            aria-label="${text().jump}"
+            aria-label="${previewJump()}"
           >
             ${text().show}
           </button>
@@ -443,14 +449,25 @@ function calendar() {
                 </ul>
               `
             : /* HTML */ `
-                <p class="calendar-empty">${state.day ? text().dayEmpty : text().monthEmpty}</p>
+                <p class="calendar-empty">${state.day ? text().dayEmpty : state.period === 'past' ? text().monthPastEmpty : text().monthEmpty}</p>
               `}
         </section>
       </div>
-      ${upcomingPreview()}
+      ${calendarPreview()}
     </div>
   `
 }
+
+function updateSwitches() {
+  hub.querySelectorAll('.event-switch').forEach((group) => {
+    const active = group.querySelector('button[aria-selected="true"], button[aria-pressed="true"]')
+    group.style.setProperty('--switch-left', `${active.offsetLeft}px`)
+    group.style.setProperty('--switch-width', `${active.offsetWidth}px`)
+  })
+}
+
+const switchSizes = new ResizeObserver(updateSwitches)
+hub.querySelectorAll('.event-switch').forEach((group) => switchSizes.observe(group))
 
 function renderPanel() {
   const mode = state.view === 'calendar' ? 'calendar' : 'list'
@@ -470,9 +487,7 @@ function renderPanel() {
     .forEach((button) =>
       button.setAttribute('aria-pressed', String(button.dataset.typeFilter === state.type)),
     )
-  document.getElementById('events-period-filter').hidden = mode === 'calendar'
-  document.getElementById('events-filter-label').textContent =
-    `${mode === 'list' ? `${text()[state.period]} · ` : ''}${text()[state.type]}`
+  updateSwitches()
   panel.setAttribute('aria-labelledby', `events-tab-${mode}`)
   document.getElementById('planning-intro').hidden = state.type !== 'planning'
   if (state.view === 'calendar') panel.innerHTML = calendar()
@@ -499,7 +514,7 @@ function renderPanel() {
     pagination.querySelector('[data-events-collapse]').hidden = shown <= initial
   }
   document.getElementById('events-footnote').textContent =
-    state.view === 'past' ? text().timezone : `${text().contactHint} ${text().timezone}`
+    state.period === 'past' ? text().timezone : `${text().contactHint} ${text().timezone}`
 }
 
 singleColumn.addEventListener('change', () => {
@@ -580,6 +595,7 @@ function renderDetails(record) {
   contact.textContent = record.announcement ? item.contact[state.language] : text().signup
   document.getElementById('event-contact-note').hidden = contact.hidden
   document.getElementById('event-contact-note').textContent = text().contactHint
+  gallery.render(item, state.language)
   media.innerHTML = item.videos
     .map(
       (video) => /* HTML */ `
@@ -618,7 +634,6 @@ function moveMonth(step) {
 }
 
 document.addEventListener('click', (event) => {
-  if (!filters.contains(event.target)) filters.open = false
   const button = event.target.closest?.(
     '[data-details], [data-mode], [data-view], [data-type-filter], [data-calendar-step], [data-calendar-today], [data-jump-date], [data-day], [data-events-more], [data-events-collapse], [data-show-events]',
   )
@@ -652,7 +667,14 @@ document.addEventListener('click', (event) => {
   if (button.matches('[data-mode], [data-view], [data-type-filter]')) state.extra = 0
   if (button.hasAttribute('data-mode'))
     state.view = button.dataset.mode === 'calendar' ? 'calendar' : state.period
-  if (button.hasAttribute('data-view')) state.view = state.period = button.dataset.view
+  if (button.hasAttribute('data-view')) {
+    state.period = button.dataset.view
+    if (state.view === 'calendar') {
+      const date = parseDate(previewDates()[0]?.date || todayKey())
+      state.month = new Date(date.getFullYear(), date.getMonth(), 1, 12)
+      state.day = null
+    } else state.view = state.period
+  }
   if (button.hasAttribute('data-type-filter')) state.type = button.dataset.typeFilter
   if (button.hasAttribute('data-calendar-step')) moveMonth(Number(button.dataset.calendarStep))
   if (button.hasAttribute('data-calendar-today')) {
@@ -667,10 +689,6 @@ document.addEventListener('click', (event) => {
     state.month = new Date(date.getFullYear(), date.getMonth(), 1, 12)
   }
   renderPanel()
-  if (button.matches('[data-view], [data-type-filter]')) {
-    filters.open = false
-    filters.querySelector('summary').focus({ preventScroll: true })
-  }
   if (selected) focusDay(selected, button.hasAttribute('data-jump-date'))
   else if (button.hasAttribute('data-calendar-step'))
     panel
@@ -681,14 +699,10 @@ document.addEventListener('click', (event) => {
 })
 
 hub.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && filters.open) {
-    filters.open = false
-    filters.querySelector('summary').focus({ preventScroll: true })
-  }
-  const tab = event.target.closest('[data-mode]')
+  const tab = event.target.closest('.event-switch button')
   if (tab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
     event.preventDefault()
-    const tabs = [...hub.querySelectorAll('[data-mode]')]
+    const tabs = [...tab.closest('.event-switch').querySelectorAll('button')]
     const index =
       event.key === 'Home'
         ? 0
@@ -761,5 +775,6 @@ dialog.addEventListener('close', () => {
     video.load()
   })
   media.replaceChildren()
+  gallery.clear()
 })
 contact.addEventListener('click', () => dialog.close())

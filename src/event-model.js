@@ -42,11 +42,15 @@ export function filterOccurrences(occurrences, type = 'all') {
   return occurrences.filter(({ event }) => type === 'all' || event.type === type)
 }
 
-// One overview row per event series; the calendar keeps every individual date.
-export function overview(occurrences, period, today, type = 'all') {
-  const dates = filterOccurrences(occurrences, type).filter(({ date }) =>
+export function periodOccurrences(occurrences, period, today, type = 'all') {
+  return filterOccurrences(occurrences, type).filter(({ date }) =>
     period === 'past' ? date < today : date >= today,
   )
+}
+
+// One overview row per event series; the calendar keeps every individual date.
+export function overview(occurrences, period, today, type = 'all') {
+  const dates = periodOccurrences(occurrences, period, today, type)
   if (period === 'past') dates.reverse()
   const seen = new Set()
   return dates.filter(({ event }) => {

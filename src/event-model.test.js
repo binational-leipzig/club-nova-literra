@@ -1,6 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addDays, calendarRows, expandEvents, overview, todayKey } from './event-model.js'
+import {
+  addDays,
+  calendarRows,
+  expandEvents,
+  overview,
+  periodOccurrences,
+  todayKey,
+} from './event-model.js'
 import { events, announcements } from './events-data.js'
 
 test('real series expands into separate tentative meetings, with no announcements', () => {
@@ -17,7 +24,7 @@ test('real series expands into separate tentative meetings, with no announcement
 })
 
 test('upcoming overview crosses month boundaries and does not duplicate a series', () => {
-  const records = expandEvents(events.filter((event) => !event.demo))
+  const records = expandEvents(events)
   assert.deepEqual(
     overview(records, 'upcoming', '2026-12-01').map((record) => record.date),
     ['2027-01-21'],
@@ -43,6 +50,33 @@ test('planning and activity stay separate without filtering out a shared day', (
   )
   assert.equal(overview(records, 'upcoming', '2027-01-21', 'activity').length, 1)
   assert.equal(overview(records, 'upcoming', '2027-01-21', 'all').length, 2)
+})
+
+test('calendar periods keep every matching date and include today only in upcoming', () => {
+  const records = expandEvents([
+    {
+      id: 'public',
+      type: 'activity',
+      date: '2027-01-20',
+      endDate: '2027-01-22',
+      repeatEveryDays: 1,
+    },
+    { id: 'ideas', type: 'planning', date: '2027-01-21' },
+  ])
+  assert.deepEqual(
+    periodOccurrences(records, 'past', '2027-01-21').map((record) => record.key),
+    ['public@2027-01-20'],
+  )
+  assert.deepEqual(
+    periodOccurrences(records, 'upcoming', '2027-01-21', 'activity').map((record) => record.key),
+    ['public@2027-01-21', 'public@2027-01-22'],
+  )
+  assert.deepEqual(
+    periodOccurrences(records, 'upcoming', '2027-01-21', 'planning').map((record) => record.key),
+    ['ideas@2027-01-21'],
+  )
+  assert.equal(periodOccurrences(records, 'past', '2027-01-21', 'planning').length, 0)
+  assert.equal(periodOccurrences(records, 'upcoming', '2027-01-21').length, 3)
 })
 
 test('calendar is Monday-first and handles Sunday starts, leap years and year changes', () => {
