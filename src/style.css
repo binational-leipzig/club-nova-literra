@@ -373,6 +373,20 @@ html[data-active-lang="uk"] [data-lang="uk"] {
     grid-template-areas: "project event";
     gap: 2rem;
   }
+  .hero-project,
+  .hero-event {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2.5rem;
+  }
+  .hero-social-links {
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
+  .hero-event > .event-row-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
 }
 
 /* ================= EVENTS ================= */
