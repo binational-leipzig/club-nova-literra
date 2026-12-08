@@ -542,6 +542,10 @@ html[data-active-lang="uk"] [data-lang="uk"] {
   object-fit: cover;
   object-position: center 28%;
 }
+.event-preview img[data-preview-fallback],
+.hero-event-preview img[data-preview-fallback] {
+  object-position: center top;
+}
 .event-card > .event-row-copy {
   padding: 1.5rem;
 }

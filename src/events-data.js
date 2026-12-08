@@ -6,6 +6,59 @@
 // photos lists WebP filenames (without extension) from public/media/events/<event id>/.
 export const events = [
   {
+    id: 'vbl-video-workshop',
+    date: '2026-12-10',
+    type: 'activity',
+    time: '16:30',
+    venue: {
+      de: 'Ort wird noch bekannt gegeben',
+      uk: 'Місце уточнюється',
+    },
+    de: {
+      cardTitle: 'Workshop VBL: Videoaufnahme und Editing',
+      title: 'Workshop VBL: Videoaufnahme und Editing',
+      summary:
+        'Erzähle deine Geschichte mit Video, Ton und visuellem Storytelling! Ein kreativer Workshop mit Chandler zu Videoaufnahme, Schnitt und Audio.',
+      description: [
+        'Chandler lädt euch zu einem Workshop ein, um zu lernen und auszuprobieren, eure Geschichte mit Hilfe von Kameraaufnahmen und visuellem Storytelling zu erzählen.',
+        '',
+        'Angebot:',
+        '• Tipps und Tricks zu Audio, Storytelling und Filmmaking.',
+        '• Überlegung und Erarbeitung: Wie kann ich meine Geschichte authentisch erzählen?',
+        '• Welche Gefühle möchte ich mit der Welt teilen?',
+        '• Einführung in Schnittprogramme und Apps sowie Arbeit mit Soundeffekten (SFX) und Audio.',
+      ].join('\n'),
+      meta: [
+        ['Leitung', 'Chandler'],
+        ['Teilnahme', 'Für alle'],
+        ['Ort', 'Wird noch bekannt gegeben'],
+        ['Anmeldung und weitere Informationen', 'nikolenko@verband-binationaler.de'],
+      ],
+    },
+    uk: {
+      cardTitle: 'Майстер-клас VBL: відеозйомка та монтаж',
+      title: 'Майстер-клас VBL: відеозйомка та монтаж',
+      summary:
+        'Розкажи свою історію за допомогою відео, звуку та візуального сторітелінгу! Творчий майстер-клас із Чендлером: відеозйомка, монтаж і робота зі звуком.',
+      description: [
+        'Чендлер запрошує на творчий майстер-клас, присвячений створенню відео та візуальному сторітелінгу. Учасники зможуть навчитися розповідати особисті історії мовою відео, експериментувати зі зйомкою, звуком, візуальними образами та монтажем.',
+        '',
+        'Що буде на майстер-класі?',
+        '• Основи відеозйомки, роботи зі звуком і сторітелінгу.',
+        '• Як щиро й автентично розповісти власну історію.',
+        '• Пошук почуттів, думок і досвіду, якими хочеться поділитися зі світом.',
+        '• Знайомство з програмами та застосунками для відеомонтажу, робота зі звуковими ефектами (SFX) та аудіо.',
+      ].join('\n'),
+      meta: [
+        ['Ведучий', 'Чендлер'],
+        ['Участь', 'Для всіх'],
+        ['Місце', 'Уточнюється'],
+        ['Реєстрація та додаткова інформація', 'nikolenko@verband-binationaler.de'],
+      ],
+    },
+    videos: [],
+  },
+  {
     date: '2027-01-21',
     endDate: '2027-12-31',
     tentative: true,
@@ -44,6 +97,59 @@ export const events = [
     repeatEveryDays: 14,
     time: null,
     venue: null,
+  },
+  {
+    id: 'club-planning-december-2026',
+    date: '2026-12-03',
+    type: 'planning',
+    cover: {
+      file: 'club-planning-december-2026',
+      portrait: true,
+    },
+    photos: ['01', '02', '03', '04', '05', '06'],
+    time: null,
+    venue: null,
+    de: {
+      cardTitle: 'Die nächsten Clubveranstaltungen planen',
+      title: 'Clubtreffen: Gemeinsam die nächsten Veranstaltungen planen',
+      summary:
+        'Wir haben uns besser kennengelernt, Ideen gesammelt und die nächsten Veranstaltungen des Clubs geplant.',
+      description: [
+        'Am 3. Dezember haben wir uns in Leipzig vor Ort getroffen. Eine neue Teilnehmerin war dabei, wir haben mehr über die Interessen der anderen erfahren und gemeinsam die neue Gestaltung unserer Website besprochen, die ein Teilnehmer, Mischa, entwickelt hat.',
+        '',
+        'Im Mittelpunkt stand die Planung künftiger Veranstaltungen in vier Bereichen:',
+        '1. Politisch-historische Bildung: Workshops, Exkursionen und gesellschaftliche Projekte.',
+        '2. Werkstätten: Ideen, Vorschläge und Wünsche für Gruppen mit unterschiedlichen Schwerpunkten.',
+        '3. „Raus unter Leute“ — gemeinsam und individuell: Treffen in den Winterferien, Veranstaltungen für ein größeres Publikum sowie Möglichkeiten zum Lernen, für Freizeit, praktische Erfahrungen und persönliche Unterstützung.',
+        '4. „Hier ist was los“: unser Club vor Ort, jeden Donnerstag.',
+        '',
+        'Danke an alle, die dabei waren und ihre Ideen eingebracht haben!',
+      ].join('\n'),
+      meta: [
+        ['Format', 'Gemeinsame Planung der nächsten Clubveranstaltungen'],
+      ],
+    },
+    uk: {
+      cardTitle: 'Плануємо майбутні події клубу',
+      title: 'Зустріч клубу: плануємо майбутні події',
+      summary:
+        'Ближче познайомилися, зібрали ідеї та разом спланували майбутні події клубу.',
+      description: [
+        '3 грудня ми зустрілися офлайн у Лейпцигу. До нас приєдналася нова учасниця, ми встигли більше дізнатися про інтереси одне одного, а також разом обговорили нове оформлення нашого сайту, яке розробив один із учасників — Міша.',
+        '',
+        'Головною темою зустрічі стало планування майбутніх подій за чотирма напрямами:',
+        '1. Політично-історична освіта: воркшопи, екскурсії та суспільні проєкти.',
+        '2. Майстерні: ідеї, пропозиції та побажання щодо гуртків різних напрямів.',
+        '3. «Вихід у люди» — разом та особисто: зустрічі під час зимових канікул та заходи для ширшої аудиторії, можливості для навчання, дозвілля, практики та особистої підтримки.',
+        '4. «Щось відбувається»: наш офлайн-клуб щочетверга.',
+        '',
+        'Дякуємо всім, хто долучився та поділився своїми ідеями!',
+      ].join('\n'),
+      meta: [
+        ['Формат', 'Спільне планування майбутніх подій клубу'],
+      ],
+    },
+    videos: [],
   },
   {
     date: '2026-11-25',

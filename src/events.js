@@ -1,5 +1,7 @@
 import { events, announcements } from './events-data.js'
 import { createEventGallery } from './event-gallery.js'
+import { getEventPreview } from './event-preview.js'
+import { eventPosterUrl, eventVideoUrl } from './event-media.js'
 import {
   addDays,
   calendarRows,
@@ -77,7 +79,6 @@ const copy = {
     allEvents: 'Усі події',
   },
 }
-const mediaPath = '/media/aktuelles'
 const occurrences = expandEvents(events)
 const records = new Map(occurrences.map((record) => [record.key, record]))
 announcements.forEach((item) =>
@@ -125,6 +126,28 @@ const kind = (event) => /* HTML */ `
   <span class="event-kind" data-type="${event.type}">${text()[event.type]}</span>
 `
 
+function previewButton(event, key, hero = false) {
+  const preview = getEventPreview(event)
+  return /* HTML */ `
+    <button
+      type="button"
+      class="${hero ? 'hero-event-preview' : 'event-preview'}"
+      data-details="${escape(key)}"
+      aria-haspopup="dialog"
+      aria-label="${escape(`${text().details}: ${event[state.language].cardTitle}`)}"
+    >
+      <img
+        src="${escape(preview.src)}"
+        ${preview.width ? `width="${preview.width}" height="${preview.height}"` : ''}
+        ${preview.fallback ? 'data-preview-fallback' : ''}
+        alt=""
+        decoding="async"
+        ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}
+      />
+    </button>
+  `
+}
+
 function renderHeroEvent() {
   if (!heroEvent) return
   const record = occurrences.find((record) => record.date >= todayKey())
@@ -145,29 +168,9 @@ function renderHeroEvent() {
   }
   const { event, key } = record
   const content = event[state.language]
-  const poster = event.cover || event.videos?.[0]
   heroEvent.innerHTML = /* HTML */ `
     ${label}
-    ${poster
-      ? /* HTML */ `
-          <button
-            type="button"
-            class="hero-event-preview"
-            data-details="${key}"
-            aria-haspopup="dialog"
-            aria-label="${escape(`${text().details}: ${content.cardTitle}`)}"
-          >
-            <img
-              src="${mediaPath}/${poster.file}.jpg"
-              width="${poster.portrait ? 714 : 1280}"
-              height="${poster.portrait ? 1280 : 714}"
-              alt=""
-              decoding="async"
-              fetchpriority="high"
-            />
-          </button>
-        `
-      : ''}
+    ${previewButton(event, key, true)}
     <time class="event-card-date" datetime="${record.date}">
       ${escape(eventDate(record))}${event.time ? ` · ${escape(event.time)}` : ''}
     </time>
@@ -187,7 +190,6 @@ function eventRow(record, compact = false) {
   const { event, date, key } = record
   const content = event[state.language]
   const meta = [event.time, event.venue?.[state.language]].filter(Boolean).join(' · ')
-  const poster = event.cover || event.videos?.[0]
   return /* HTML */ `
     <li class="${compact ? 'event-row' : 'event-card'}" data-type="${event.type}">
       ${compact
@@ -197,26 +199,7 @@ function eventRow(record, compact = false) {
               <span>${format(date, { month: 'short', year: 'numeric' })}</span>
             </time>
           `
-        : poster
-          ? /* HTML */ `
-              <button
-                type="button"
-                class="event-preview"
-                data-details="${key}"
-                aria-haspopup="dialog"
-                aria-label="${escape(`${text().details}: ${content.cardTitle}`)}"
-              >
-                <img
-                  src="${mediaPath}/${poster.file}.jpg"
-                  width="${poster.portrait ? 714 : 1280}"
-                  height="${poster.portrait ? 1280 : 714}"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            `
-          : ''}
+        : previewButton(event, key)}
       <div class="event-row-copy">
         <div class="event-tags">
           ${kind(event)}${compact && event.tentative
@@ -535,22 +518,7 @@ function renderAnnouncements() {
     .map(
       (item) => /* HTML */ `
         <article class="event-card" data-type="notice">
-          <button
-            type="button"
-            class="event-preview"
-            data-details="${item.id}"
-            aria-haspopup="dialog"
-            aria-label="${escape(`${text().details}: ${item[state.language].cardTitle}`)}"
-          >
-            <img
-              src="${mediaPath}/${item.videos[0].file}.jpg"
-              width="714"
-              height="1280"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
+          ${previewButton(item, item.id)}
           <div class="event-row-copy">
             <div class="event-tags"><span class="event-kind">${text().announcement}</span></div>
             <h3 class="font-display">${escape(item[state.language].cardTitle)}</h3>
@@ -605,7 +573,7 @@ function renderDetails(record) {
   document.getElementById('event-contact-note').hidden = contact.hidden
   document.getElementById('event-contact-note').textContent = text().contactHint
   gallery.render(item, state.language)
-  media.innerHTML = item.videos
+  media.innerHTML = (item.videos || [])
     .map(
       (video) => /* HTML */ `
         <figure>
@@ -615,8 +583,8 @@ function renderDetails(record) {
             preload="none"
             aria-label="${escape(video[state.language])}"
             style="aspect-ratio: ${video.portrait ? '9 / 16' : '16 / 9'}"
-            poster="${mediaPath}/${video.file}.jpg"
-            src="${mediaPath}/${video.file}.mp4"
+            poster="${escape(eventPosterUrl(video.file))}"
+            src="${escape(eventVideoUrl(video.file))}"
           ></video>
           <figcaption>${escape(video[state.language])} · ${video.duration}</figcaption>
         </figure>

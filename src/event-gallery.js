@@ -1,3 +1,5 @@
+import { eventPhotoUrl } from './event-media.js'
+
 const copy = {
   de: {
     title: 'Fotos vom Treffen',
@@ -23,7 +25,7 @@ export function createEventGallery(root) {
   let pointerStart = null
   const text = () => copy[language]
   const photoUrl = (file, thumbnail = false) =>
-    `/media/events/${encodeURIComponent(item.id)}/${encodeURIComponent(file)}${thumbnail ? '-thumb' : ''}.webp`
+    eventPhotoUrl(item.id, file, thumbnail)
 
   function showPhoto(index, focusThumbnail = false) {
     selected = (index + item.photos.length) % item.photos.length
