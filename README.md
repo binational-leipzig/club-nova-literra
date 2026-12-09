@@ -29,6 +29,10 @@ a type (`activity` or `planning`), and German (`de`) and Ukrainian (`uk`) conten
 Dates and times are displayed for Leipzig. Events with `repeatEveryDays` also require an
 `endDate`. Announcements have no calendar date and appear in the participation section.
 
+Для події за запитом встанови `date: null` і `time: null`, без `repeatEveryDays` та `endDate`.
+Вона залишається в списку майбутніх подій із написом «За запитом» / «Auf Anfrage», але не
+займає дату в календарі. Коли дату погоджено, вкажи її у форматі `YYYY-MM-DD`.
+
 Preview priority is: explicit `cover`, first video poster, first gallery photo, shared
 `public/media/event-placeholder.png`. Events without their own media use the shared cover
 automatically, both on the home page and in the event list.

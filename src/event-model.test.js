@@ -27,16 +27,42 @@ test('upcoming overview crosses month boundaries and does not duplicate a series
   const records = expandEvents(events)
   assert.deepEqual(
     overview(records, 'upcoming', '2026-12-01').map((record) => record.date),
-    ['2026-12-03', '2026-12-10', '2027-01-21'],
+    ['2026-12-03', '2027-01-21', null],
   )
   assert.deepEqual(
     overview(records, 'upcoming', '2027-01-22').map((record) => record.date),
-    ['2027-02-04'],
+    ['2027-02-04', null],
   )
   assert.deepEqual(
     overview(records, 'past', '2026-12-01').map((record) => record.date),
     ['2026-11-25'],
   )
+})
+
+test('подія за запитом лишається в майбутніх, але не займає дату в календарі', () => {
+  const records = expandEvents(events)
+  const requested = records.find((record) => record.event.id === 'vbl-video-workshop')
+  assert.equal(requested.date, null)
+  assert.equal(requested.event.time, null)
+  assert.equal(requested.event.venue.uk, 'Місце — за запитом')
+  assert.equal(requested.event.venue.de, 'Ort auf Anfrage')
+  assert.ok(overview(records, 'upcoming', '2028-01-01', 'activity').includes(requested))
+  assert.ok(!overview(records, 'upcoming', '2026-12-09', 'planning').includes(requested))
+  for (const period of ['past', 'upcoming']) {
+    assert.ok(!periodOccurrences(records, period, '2026-12-09').includes(requested))
+  }
+  assert.ok(!overview(records, 'past', '2028-01-01').includes(requested))
+  assert.ok(!records.some((record) => record.date === '2026-12-10'))
+})
+
+test('подія без дати проходить перевірку типу, повторення та унікальності', () => {
+  const requested = { id: 'on-request', type: 'activity', date: null }
+  assert.throws(() => expandEvents([{ ...requested, type: 'other' }]), /Invalid type/)
+  assert.throws(
+    () => expandEvents([{ ...requested, repeatEveryDays: 14, endDate: '2027-12-31' }]),
+    /Подія за запитом/,
+  )
+  assert.throws(() => expandEvents([requested, requested]), /unique id/)
 })
 
 test('planning and activity stay separate without filtering out a shared day', () => {

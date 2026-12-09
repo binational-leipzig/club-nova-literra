@@ -20,6 +20,7 @@ const copy = {
     details: 'Mehr erfahren',
     signup: 'Anmelden',
     tentative: 'Voraussichtlich',
+    onRequest: 'Auf Anfrage',
     announcement: 'Ankündigung',
     noUpcoming: 'Die nächsten Termine stimmen wir gerade ab.',
     noPast: 'Hier gibt es noch keine vergangenen Veranstaltungen.',
@@ -52,6 +53,7 @@ const copy = {
     details: 'Детальніше',
     signup: 'Записатися',
     tentative: 'Орієнтовно',
+    onRequest: 'За запитом',
     announcement: 'Оголошення',
     noUpcoming: 'Дати наступних зустрічей ще узгоджуємо.',
     noPast: 'Тут поки немає минулих подій.',
@@ -114,7 +116,9 @@ const text = () => copy[state.language]
 const format = (key, options = { day: 'numeric', month: 'long', year: 'numeric' }) =>
   parseDate(key).toLocaleDateString(state.language === 'uk' ? 'uk-UA' : 'de-DE', options)
 const eventDate = (record) =>
-  `${record.event.tentative ? `${text().tentative}: ` : ''}${format(record.date)}`
+  record.date
+    ? `${record.event.tentative ? `${text().tentative}: ` : ''}${format(record.date)}`
+    : text().onRequest
 const filtered = () => periodOccurrences(occurrences, state.period, todayKey(), state.type)
 const previewDates = () => {
   const dates = filtered()
@@ -150,7 +154,7 @@ function previewButton(event, key, hero = false) {
 
 function renderHeroEvent() {
   if (!heroEvent) return
-  const record = occurrences.find((record) => record.date >= todayKey())
+  const record = occurrences.find((record) => record.date && record.date >= todayKey())
   const allEvents = /* HTML */ `
     <a class="event-primary" href="/events/">${text().allEvents}</a>
   `
@@ -210,9 +214,13 @@ function eventRow(record, compact = false) {
         </div>
         ${compact
           ? ''
-          : /* HTML */ `
-              <time class="event-card-date" datetime="${date}">${escape(eventDate(record))}</time>
-            `}
+          : date
+            ? /* HTML */ `
+                <time class="event-card-date" datetime="${date}">${escape(eventDate(record))}</time>
+              `
+            : /* HTML */ `
+                <p class="event-card-date">${escape(eventDate(record))}</p>
+              `}
         <h3 class="font-display">${escape(content.cardTitle)}</h3>
         ${meta
           ? /* HTML */ `
@@ -230,7 +238,7 @@ function eventRow(record, compact = false) {
             ${text().details}
             <span class="sr-only">: ${escape(content.cardTitle)}</span>
           </button>
-          ${date >= todayKey()
+          ${!date || date >= todayKey()
             ? /* HTML */ `
                 <a class="event-primary" href="/#kontakt">
                   ${text().signup}
@@ -550,11 +558,12 @@ function renderDetails(record) {
   const status = dialog.querySelector('[data-event-status]')
   status.dataset.type = record.announcement ? 'notice' : item.type
   status.textContent = record.announcement ? text().announcement : text()[item.type]
-  const date = dialog.querySelector('time')
-  date.hidden = !record.date
-  if (record.date) date.dateTime = record.date
-  else date.removeAttribute('datetime')
-  date.textContent = record.date ? `${eventDate(record)}${item.time ? ` · ${item.time}` : ''}` : ''
+  const date = dialog.querySelector('[data-event-date]')
+  date.hidden = !!record.announcement
+  const dateLabel = escape(`${eventDate(record)}${item.time ? ` · ${item.time}` : ''}`)
+  date.innerHTML = record.date
+    ? `<time datetime="${record.date}">${dateLabel}</time>`
+    : dateLabel
   dialog.querySelector('h3').textContent = content.title
   dialog.querySelector('[data-event-description]').textContent = content.description
   dialog.querySelector('[data-event-meta]').innerHTML = content.meta
@@ -567,7 +576,7 @@ function renderDetails(record) {
       `,
     )
     .join('')
-  contact.hidden = !record.announcement && record.date < todayKey()
+  contact.hidden = !record.announcement && !!record.date && record.date < todayKey()
   contact.href = record.announcement ? item.contact.href : '/#kontakt'
   contact.textContent = record.announcement ? item.contact[state.language] : text().signup
   document.getElementById('event-contact-note').hidden = contact.hidden

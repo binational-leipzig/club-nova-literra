@@ -1,18 +1,19 @@
 // Edit events and announcements here. Dates use YYYY-MM-DD.
 // Event type: activity (events/classes) or planning (create together).
 // repeatEveryDays expands a series until endDate; tentative applies to every date.
+// Для події за запитом вкажи date: null і time: null, без повторення та endDate.
 // Announcements have no calendar date and are shown separately.
 // cover uses a poster from public/media/aktuelles without adding a video.
 // photos lists WebP filenames (without extension) from public/media/events/<event id>/.
 export const events = [
   {
     id: 'vbl-video-workshop',
-    date: '2026-12-10',
+    date: null,
     type: 'activity',
-    time: '16:30',
+    time: null,
     venue: {
-      de: 'Ort wird noch bekannt gegeben',
-      uk: 'Місце уточнюється',
+      de: 'Ort auf Anfrage',
+      uk: 'Місце — за запитом',
     },
     de: {
       cardTitle: 'Workshop VBL: Videoaufnahme und Editing',
@@ -29,9 +30,9 @@ export const events = [
         '• Einführung in Schnittprogramme und Apps sowie Arbeit mit Soundeffekten (SFX) und Audio.',
       ].join('\n'),
       meta: [
-        ['Leitung', 'Chandler'],
+        ['Dozent', 'Chandler'],
         ['Teilnahme', 'Für alle'],
-        ['Ort', 'Wird noch bekannt gegeben'],
+        ['Ort', 'Auf Anfrage'],
         ['Anmeldung und weitere Informationen', 'nikolenko@verband-binationaler.de'],
       ],
     },
@@ -50,9 +51,9 @@ export const events = [
         '• Знайомство з програмами та застосунками для відеомонтажу, робота зі звуковими ефектами (SFX) та аудіо.',
       ].join('\n'),
       meta: [
-        ['Ведучий', 'Чендлер'],
+        ['Викладач', 'Чендлер'],
         ['Участь', 'Для всіх'],
-        ['Місце', 'Уточнюється'],
+        ['Місце', 'За запитом'],
         ['Реєстрація та додаткова інформація', 'nikolenko@verband-binationaler.de'],
       ],
     },
@@ -70,7 +71,7 @@ export const events = [
         'Hast du das Gefühl, dass du etwas zu sagen hast? In unserer Schreibwerkstatt mit der ukrainischen Schriftstellerin Margaryta Surzhenko schreiben wir gemeinsam eigene Geschichten.',
       meta: [
         ['Rhythmus', 'Ab Januar 2027, donnerstags — alle zwei Wochen'],
-        ['Leitung', 'Margaryta Surzhenko'],
+        ['Dozentin', 'Margaryta Surzhenko'],
       ],
     },
     uk: {
@@ -81,7 +82,7 @@ export const events = [
         'Відчуваєш, що тобі є що сказати? У нашій письменницькій майстерні з українською письменницею Маргаритою Сурженко ми разом писатимемо власні історії.',
       meta: [
         ['Розклад', 'З січня 2027 року, по четвергах — раз на два тижні'],
-        ['Ведуча', 'Маргарита Сурженко'],
+        ['Викладачка', 'Маргарита Сурженко'],
       ],
     },
     videos: [

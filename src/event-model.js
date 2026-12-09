@@ -17,6 +17,15 @@ export function expandEvents(events) {
       if (!event.id || ids.has(event.id)) throw new Error('Each event needs a unique id')
       ids.add(event.id)
       const step = event.repeatEveryDays || 0
+      if (!['activity', 'planning'].includes(event.type) || !Number.isInteger(step) || step < 0) {
+        throw new Error(`Invalid type or repeatEveryDays for ${event.id}`)
+      }
+      if (event.date === null) {
+        if (step || event.endDate) {
+          throw new Error(`Подія за запитом не може мати повторення чи endDate: ${event.id}`)
+        }
+        return [{ key: `${event.id}@on-request`, event, date: null }]
+      }
       const end = step ? event.endDate : event.date
       if (
         dateKey(parseDate(event.date)) !== event.date ||
@@ -25,9 +34,6 @@ export function expandEvents(events) {
       ) {
         throw new Error(`Invalid dates for ${event.id}`)
       }
-      if (!['activity', 'planning'].includes(event.type) || !Number.isInteger(step) || step < 0) {
-        throw new Error(`Invalid type or repeatEveryDays for ${event.id}`)
-      }
       const dates = []
       for (let date = event.date; date <= end; date = addDays(date, step)) {
         dates.push({ key: `${event.id}@${date}`, event, date })
@@ -35,7 +41,7 @@ export function expandEvents(events) {
       }
       return dates
     })
-    .sort((a, b) => a.date.localeCompare(b.date))
+    .sort((a, b) => (a.date === b.date ? 0 : !a.date ? 1 : !b.date ? -1 : a.date.localeCompare(b.date)))
 }
 
 export function filterOccurrences(occurrences, type = 'all') {
@@ -43,8 +49,8 @@ export function filterOccurrences(occurrences, type = 'all') {
 }
 
 export function periodOccurrences(occurrences, period, today, type = 'all') {
-  return filterOccurrences(occurrences, type).filter(({ date }) =>
-    period === 'past' ? date < today : date >= today,
+  return filterOccurrences(occurrences, type).filter(
+    ({ date }) => date && (period === 'past' ? date < today : date >= today),
   )
 }
 
@@ -52,6 +58,7 @@ export function periodOccurrences(occurrences, period, today, type = 'all') {
 export function overview(occurrences, period, today, type = 'all') {
   const dates = periodOccurrences(occurrences, period, today, type)
   if (period === 'past') dates.reverse()
+  else dates.push(...filterOccurrences(occurrences, type).filter(({ date }) => date === null))
   const seen = new Set()
   return dates.filter(({ event }) => {
     if (seen.has(event.id)) return false
