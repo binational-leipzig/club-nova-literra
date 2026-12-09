@@ -1,7 +1,7 @@
 // Edit events and announcements here. Dates use YYYY-MM-DD.
 // Event type: activity (events/classes) or planning (create together).
 // repeatEveryDays expands a series until endDate; tentative applies to every date.
-// Для події за запитом вкажи date: null і time: null, без повторення та endDate.
+// For events on request, set date: null and time: null, without repeatEveryDays or endDate.
 // Announcements have no calendar date and are shown separately.
 // cover uses a poster from public/media/aktuelles without adding a video.
 // photos lists WebP filenames (without extension) from public/media/events/<event id>/.

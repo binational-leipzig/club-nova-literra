@@ -39,7 +39,7 @@ test('upcoming overview crosses month boundaries and does not duplicate a series
   )
 })
 
-test('подія за запитом лишається в майбутніх, але не займає дату в календарі', () => {
+test('on-request events stay upcoming without occupying a calendar date', () => {
   const records = expandEvents(events)
   const requested = records.find((record) => record.event.id === 'vbl-video-workshop')
   assert.equal(requested.date, null)
@@ -55,12 +55,12 @@ test('подія за запитом лишається в майбутніх, �
   assert.ok(!records.some((record) => record.date === '2026-12-10'))
 })
 
-test('подія без дати проходить перевірку типу, повторення та унікальності', () => {
+test('undated events validate type, recurrence and unique identifiers', () => {
   const requested = { id: 'on-request', type: 'activity', date: null }
   assert.throws(() => expandEvents([{ ...requested, type: 'other' }]), /Invalid type/)
   assert.throws(
     () => expandEvents([{ ...requested, repeatEveryDays: 14, endDate: '2027-12-31' }]),
-    /Подія за запитом/,
+    /An on-request event/,
   )
   assert.throws(() => expandEvents([requested, requested]), /unique id/)
 })

@@ -22,7 +22,7 @@ export function expandEvents(events) {
       }
       if (event.date === null) {
         if (step || event.endDate) {
-          throw new Error(`Подія за запитом не може мати повторення чи endDate: ${event.id}`)
+          throw new Error(`An on-request event cannot have repeatEveryDays or endDate: ${event.id}`)
         }
         return [{ key: `${event.id}@on-request`, event, date: null }]
       }
