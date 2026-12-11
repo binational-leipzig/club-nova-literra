@@ -33,6 +33,16 @@ For events available on request, set `date: null` and `time: null`, without `rep
 or `endDate`. They remain in the upcoming list with a localized on-request label and do not
 occupy a calendar date. Once a date is confirmed, enter it in `YYYY-MM-DD` format.
 
+For a confirmed date with a time available on request, keep `time: null` and set
+`timeOnRequest: true`. This displays the localized label on cards, on the home page,
+and in event details. Remove the flag when setting a specific time. Venue labels and
+the corresponding detail rows are localized in each event's content.
+
+The 2027 Thursday schedule starts with the video workshop on January 7. Club meetings
+(`planning`) begin January 14 and alternate every 14 days with the writing workshop
+beginning January 21. Both recurring series end in December 2027; the video workshop
+is a single event. When changing either series, keep the dates free of overlaps.
+
 Preview priority is: explicit `cover`, first video poster, first gallery photo, shared
 `public/media/event-placeholder.png`. Events without their own media use the shared cover
 automatically, both on the home page and in the event list.

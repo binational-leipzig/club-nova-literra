@@ -27,11 +27,11 @@ test('upcoming overview crosses month boundaries and does not duplicate a series
   const records = expandEvents(events)
   assert.deepEqual(
     overview(records, 'upcoming', '2026-12-01').map((record) => record.date),
-    ['2026-12-03', '2027-01-21', null],
+    ['2026-12-03', '2027-01-07', '2027-01-14', '2027-01-21'],
   )
   assert.deepEqual(
     overview(records, 'upcoming', '2027-01-22').map((record) => record.date),
-    ['2027-02-04', null],
+    ['2027-01-28', '2027-02-04'],
   )
   assert.deepEqual(
     overview(records, 'past', '2026-12-01').map((record) => record.date),
@@ -40,8 +40,16 @@ test('upcoming overview crosses month boundaries and does not duplicate a series
 })
 
 test('on-request events stay upcoming without occupying a calendar date', () => {
-  const records = expandEvents(events)
-  const requested = records.find((record) => record.event.id === 'vbl-video-workshop')
+  const records = expandEvents([
+    {
+      id: 'requested-workshop',
+      date: null,
+      type: 'activity',
+      time: null,
+      venue: { uk: 'Місце — за запитом', de: 'Ort auf Anfrage' },
+    },
+  ])
+  const requested = records[0]
   assert.equal(requested.date, null)
   assert.equal(requested.event.time, null)
   assert.equal(requested.event.venue.uk, 'Місце — за запитом')
@@ -53,6 +61,48 @@ test('on-request events stay upcoming without occupying a calendar date', () => 
   }
   assert.ok(!overview(records, 'past', '2028-01-01').includes(requested))
   assert.ok(!records.some((record) => record.date === '2026-12-10'))
+})
+
+test('the video workshop has a confirmed January date with time and venue on request', () => {
+  const records = expandEvents(events)
+  const workshop = records.find((record) => record.event.id === 'vbl-video-workshop')
+  assert.equal(workshop.date, '2027-01-07')
+  assert.ok(!workshop.event.tentative)
+  assert.equal(workshop.event.time, null)
+  assert.equal(workshop.event.timeOnRequest, true)
+  assert.equal(workshop.event.venue.uk, 'Місце — за запитом')
+  assert.equal(workshop.event.venue.de, 'Ort auf Anfrage')
+  assert.ok(periodOccurrences(records, 'upcoming', '2027-01-07', 'activity').includes(workshop))
+  assert.ok(periodOccurrences(records, 'past', '2027-01-08', 'activity').includes(workshop))
+  assert.ok(!overview(records, 'upcoming', '2027-01-08').includes(workshop))
+  assert.ok(!records.some((record) => record.date === '2026-12-10'))
+})
+
+test('every 2027 Thursday has one club or workshop meeting without overlapping series', () => {
+  const schedule = expandEvents(events).filter(({ date }) => date?.startsWith('2027-'))
+  assert.equal(schedule.length, 52)
+  for (let date = '2027-01-07'; date <= '2027-12-31'; date = addDays(date, 7)) {
+    assert.equal(schedule.filter((record) => record.date === date).length, 1, date)
+  }
+  assert.deepEqual(
+    schedule.slice(0, 6).map(({ date, event }) => [date, event.id]),
+    [
+      ['2027-01-07', 'vbl-video-workshop'],
+      ['2027-01-14', 'thursday-club'],
+      ['2027-01-21', 'writing-workshop'],
+      ['2027-01-28', 'thursday-club'],
+      ['2027-02-04', 'writing-workshop'],
+      ['2027-02-11', 'thursday-club'],
+    ],
+  )
+  const club = schedule.filter(({ event }) => event.id === 'thursday-club')
+  assert.equal(club.length, 26)
+  assert.equal(club.at(-1).date, '2027-12-30')
+  assert.ok(club.every(({ event }) => event.type === 'planning' && event.timeOnRequest))
+  assert.equal(club[0].event.time, null)
+  assert.equal(club[0].event.venue.uk, 'Місце — за запитом')
+  assert.equal(club[0].event.venue.de, 'Ort auf Anfrage')
+  assert.equal(overview(schedule, 'upcoming', '2026-12-11', 'planning').length, 1)
 })
 
 test('undated events validate type, recurrence and unique identifiers', () => {

@@ -21,6 +21,7 @@ const copy = {
     signup: 'Anmelden',
     tentative: 'Voraussichtlich',
     onRequest: 'Auf Anfrage',
+    timeOnRequest: 'Uhrzeit auf Anfrage',
     announcement: 'Ankündigung',
     noUpcoming: 'Die nächsten Termine stimmen wir gerade ab.',
     noPast: 'Hier gibt es noch keine vergangenen Veranstaltungen.',
@@ -54,6 +55,7 @@ const copy = {
     signup: 'Записатися',
     tentative: 'Орієнтовно',
     onRequest: 'За запитом',
+    timeOnRequest: 'Час — за запитом',
     announcement: 'Оголошення',
     noUpcoming: 'Дати наступних зустрічей ще узгоджуємо.',
     noPast: 'Тут поки немає минулих подій.',
@@ -119,6 +121,7 @@ const eventDate = (record) =>
   record.date
     ? `${record.event.tentative ? `${text().tentative}: ` : ''}${format(record.date)}`
     : text().onRequest
+const eventTime = (event) => (event.timeOnRequest ? text().timeOnRequest : event.time)
 const filtered = () => periodOccurrences(occurrences, state.period, todayKey(), state.type)
 const previewDates = () => {
   const dates = filtered()
@@ -172,11 +175,12 @@ function renderHeroEvent() {
   }
   const { event, key } = record
   const content = event[state.language]
+  const time = eventTime(event)
   heroEvent.innerHTML = /* HTML */ `
     ${label}
     ${previewButton(event, key, true)}
     <time class="event-card-date" datetime="${record.date}">
-      ${escape(eventDate(record))}${event.time ? ` · ${escape(event.time)}` : ''}
+      ${escape(eventDate(record))}${time ? ` · ${escape(time)}` : ''}
     </time>
     <h2 class="font-display">${escape(content.cardTitle)}</h2>
     <p class="event-row-summary">${escape(content.summary)}</p>
@@ -193,7 +197,7 @@ function renderHeroEvent() {
 function eventRow(record, compact = false) {
   const { event, date, key } = record
   const content = event[state.language]
-  const meta = [event.time, event.venue?.[state.language]].filter(Boolean).join(' · ')
+  const meta = [eventTime(event), event.venue?.[state.language]].filter(Boolean).join(' · ')
   return /* HTML */ `
     <li class="${compact ? 'event-row' : 'event-card'}" data-type="${event.type}">
       ${compact
@@ -560,7 +564,8 @@ function renderDetails(record) {
   status.textContent = record.announcement ? text().announcement : text()[item.type]
   const date = dialog.querySelector('[data-event-date]')
   date.hidden = !!record.announcement
-  const dateLabel = escape(`${eventDate(record)}${item.time ? ` · ${item.time}` : ''}`)
+  const time = eventTime(item)
+  const dateLabel = escape(`${eventDate(record)}${time ? ` · ${time}` : ''}`)
   date.innerHTML = record.date
     ? `<time datetime="${record.date}">${dateLabel}</time>`
     : dateLabel

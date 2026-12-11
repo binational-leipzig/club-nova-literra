@@ -2,15 +2,17 @@
 // Event type: activity (events/classes) or planning (create together).
 // repeatEveryDays expands a series until endDate; tentative applies to every date.
 // For events on request, set date: null and time: null, without repeatEveryDays or endDate.
+// Set timeOnRequest: true to display a localized time-on-request label instead of a fixed time.
 // Announcements have no calendar date and are shown separately.
 // cover uses a poster from public/media/aktuelles without adding a video.
 // photos lists WebP filenames (without extension) from public/media/events/<event id>/.
 export const events = [
   {
     id: 'vbl-video-workshop',
-    date: null,
+    date: '2027-01-07',
     type: 'activity',
     time: null,
+    timeOnRequest: true,
     venue: {
       de: 'Ort auf Anfrage',
       uk: 'Місце — за запитом',
@@ -98,6 +100,44 @@ export const events = [
     repeatEveryDays: 14,
     time: null,
     venue: null,
+  },
+  {
+    id: 'thursday-club',
+    date: '2027-01-14',
+    endDate: '2027-12-31',
+    type: 'planning',
+    repeatEveryDays: 14,
+    time: null,
+    timeOnRequest: true,
+    venue: {
+      de: 'Ort auf Anfrage',
+      uk: 'Місце — за запитом',
+    },
+    de: {
+      cardTitle: 'Clubtreffen am Donnerstag',
+      title: 'Clubtreffen: Gemeinsam planen',
+      summary: 'Wir tauschen uns aus, sammeln Ideen und gestalten die nächsten Clubveranstaltungen.',
+      description:
+        'Wir treffen uns zum Austausch, sammeln Ideen und planen gemeinsam die nächsten Clubveranstaltungen. Komm dazu, auch wenn du zum ersten Mal dabei bist.',
+      meta: [
+        ['Rhythmus', 'Donnerstags'],
+        ['Uhrzeit', 'Auf Anfrage'],
+        ['Ort', 'Auf Anfrage'],
+      ],
+    },
+    uk: {
+      cardTitle: 'Зустріч клубу',
+      title: 'Зустріч клубу: плануємо разом',
+      summary: 'Спілкуємося, ділимося ідеями та разом готуємо наступні події клубу.',
+      description:
+        'Зустрічаємося, щоб поспілкуватися, обговорити ідеї та разом спланувати майбутні події клубу. Долучайся, навіть якщо ти вперше.',
+      meta: [
+        ['Розклад', 'По четвергах'],
+        ['Час', 'За запитом'],
+        ['Місце', 'За запитом'],
+      ],
+    },
+    videos: [],
   },
   {
     id: 'club-planning-december-2026',
