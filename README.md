@@ -43,6 +43,10 @@ The 2027 Thursday schedule starts with the video workshop on January 7. Club mee
 beginning January 21. Both recurring series end in December 2027; the video workshop
 is a single event. When changing either series, keep the dates free of overlaps.
 
+Use a localized `schedule` field for a recurring label in the upcoming list and its details;
+calendar entries and past events keep their dates. Set `showInHero: false` to exclude routine
+meetings from the nearest-event preview on the home page.
+
 Preview priority is: explicit `cover`, first video poster, first gallery photo, shared
 `public/media/event-placeholder.png`. Events without their own media use the shared cover
 automatically, both on the home page and in the event list.
@@ -75,3 +79,33 @@ Retain hosting configuration files and older hashed assets during the initial up
 Check the home page and `/events/` after uploading, including language switching, past events,
 the calendar, and event photos. A Git merge updates the repository; the SFTP upload publishes
 that version on STRATO.
+
+## GitHub Actions deployment
+
+`.github/workflows/deploy.yml` installs dependencies, tests the site, and builds it on pushes
+to `main`. Documentation-only pushes are skipped. A manual run also uploads the build over
+SFTP; automatic uploads are enabled after the first successful manual deployment.
+
+In GitHub, open **Settings > Secrets and variables > Actions** and add these repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `SFTP_HOST` | The STRATO hostname used in WinSCP, without a protocol or path. |
+| `SFTP_USERNAME` | The existing SFTP username. |
+| `SFTP_PASSWORD` | The existing SFTP password. |
+| `SFTP_KNOWN_HOSTS` | Verified OpenSSH known-hosts entries for this server. Compare their fingerprints with the trusted WinSCP connection before saving. |
+
+Under **Variables**, add `SFTP_REMOTE_DIR` with the absolute directory shown by WinSCP for the
+site's document root. Use `/` only when the SFTP account starts directly in that directory.
+The connection uses SFTP on port 22 and does not require remote shell access.
+
+Run **Actions > Deploy to STRATO > Run workflow** on `main` for the first upload. After it
+succeeds, set the repository variable `SFTP_DEPLOY_ENABLED` to `true`. Future pushes to `main`
+will then publish automatically. Set this variable to `false` to keep automatic checks and
+builds while pausing automatic uploads; manual runs still deploy.
+
+The uploader checks the pinned server key, uploads resources before HTML, and never deletes
+unrelated remote files or old hashed assets. Each file uses a temporary name during transfer;
+the complete multi-file release is not atomic. A failed transfer must be rerun before
+assuming publication is complete. Keep media changes in `public/` and commit them, since
+deployment replaces matching remote files with the repository's version.
