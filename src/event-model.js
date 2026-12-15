@@ -54,6 +54,10 @@ export function periodOccurrences(occurrences, period, today, type = 'all') {
   )
 }
 
+export function nextFeaturedEvent(occurrences, today) {
+  return occurrences.find(({ date, event }) => date && date >= today && event.showInHero !== false)
+}
+
 // One overview row per event series; the calendar keeps every individual date.
 export function overview(occurrences, period, today, type = 'all') {
   const dates = periodOccurrences(occurrences, period, today, type)

@@ -7,6 +7,7 @@ import {
   calendarRows,
   dateKey,
   expandEvents,
+  nextFeaturedEvent,
   overview,
   parseDate,
   periodOccurrences,
@@ -15,8 +16,8 @@ import {
 
 const copy = {
   de: {
-    activity: 'Veranstaltungen',
-    planning: 'Gemeinsam planen',
+    activity: 'Workshops',
+    planning: 'Weitere Veranstaltungen',
     details: 'Mehr erfahren',
     signup: 'Anmelden',
     tentative: 'Voraussichtlich',
@@ -25,8 +26,6 @@ const copy = {
     announcement: 'Ankündigung',
     noUpcoming: 'Die nächsten Termine stimmen wir gerade ab.',
     noPast: 'Hier gibt es noch keine vergangenen Veranstaltungen.',
-    welcome:
-      'Besprich Ideen und gestalte die nächsten Veranstaltungen mit — auch wenn du zum ersten Mal dabei bist.',
     join: 'Mitgestalten',
     nextEvents: 'Nächste Treffen',
     pastEvents: 'Letzte Treffen',
@@ -49,8 +48,8 @@ const copy = {
     allEvents: 'Alle Veranstaltungen',
   },
   uk: {
-    activity: 'Події та заняття',
-    planning: 'Плануємо разом',
+    activity: 'Воркшопи',
+    planning: 'Інші заходи',
     details: 'Детальніше',
     signup: 'Записатися',
     tentative: 'Орієнтовно',
@@ -59,8 +58,6 @@ const copy = {
     announcement: 'Оголошення',
     noUpcoming: 'Дати наступних зустрічей ще узгоджуємо.',
     noPast: 'Тут поки немає минулих подій.',
-    welcome:
-      'Обговорюємо ідеї та готуємо наступні події. Долучайся, навіть якщо ти вперше в клубі.',
     join: 'Долучитися до проєкту',
     nextEvents: 'Найближчі зустрічі',
     pastEvents: 'Останні зустрічі',
@@ -122,6 +119,7 @@ const eventDate = (record) =>
     ? `${record.event.tentative ? `${text().tentative}: ` : ''}${format(record.date)}`
     : text().onRequest
 const eventTime = (event) => (event.timeOnRequest ? text().timeOnRequest : event.time)
+const eventSchedule = (event) => state.view === 'upcoming' && event.schedule?.[state.language]
 const filtered = () => periodOccurrences(occurrences, state.period, todayKey(), state.type)
 const previewDates = () => {
   const dates = filtered()
@@ -157,9 +155,14 @@ function previewButton(event, key, hero = false) {
 
 function renderHeroEvent() {
   if (!heroEvent) return
-  const record = occurrences.find((record) => record.date && record.date >= todayKey())
+  const record = nextFeaturedEvent(occurrences, todayKey())
   const allEvents = /* HTML */ `
-    <a class="event-primary" href="/events/">${text().allEvents}</a>
+    <a class="event-primary hero-all-events" href="/events/">
+      ${text().allEvents}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
   `
   const label = /* HTML */ `
     <p id="hero-event-label" class="eyebrow">${text().nearestEvent}</p>
@@ -197,6 +200,7 @@ function renderHeroEvent() {
 function eventRow(record, compact = false) {
   const { event, date, key } = record
   const content = event[state.language]
+  const schedule = !compact && eventSchedule(event)
   const meta = [eventTime(event), event.venue?.[state.language]].filter(Boolean).join(' · ')
   return /* HTML */ `
     <li class="${compact ? 'event-row' : 'event-card'}" data-type="${event.type}">
@@ -218,12 +222,12 @@ function eventRow(record, compact = false) {
         </div>
         ${compact
           ? ''
-          : date
+          : date && !schedule
             ? /* HTML */ `
                 <time class="event-card-date" datetime="${date}">${escape(eventDate(record))}</time>
               `
             : /* HTML */ `
-                <p class="event-card-date">${escape(eventDate(record))}</p>
+                <p class="event-card-date">${escape(schedule || eventDate(record))}</p>
               `}
         <h3 class="font-display">${escape(content.cardTitle)}</h3>
         ${meta
@@ -262,11 +266,6 @@ function emptyState(past = false) {
       <p>${past ? text().noPast : text().noUpcoming}</p>
       ${!past
         ? /* HTML */ `
-            ${state.type !== 'planning'
-              ? /* HTML */ `
-                  <p>${text().welcome}</p>
-                `
-              : ''}
             <a class="event-primary" href="/#mitmachen">${text().join}</a>
           `
         : ''}
@@ -492,7 +491,6 @@ function renderPanel() {
     )
   updateSwitches()
   panel.setAttribute('aria-labelledby', `events-tab-${mode}`)
-  document.getElementById('planning-intro').hidden = state.type !== 'planning'
   if (state.view === 'calendar') panel.innerHTML = calendar()
   else {
     const entries = overview(occurrences, state.view, todayKey(), state.type)
@@ -565,8 +563,9 @@ function renderDetails(record) {
   const date = dialog.querySelector('[data-event-date]')
   date.hidden = !!record.announcement
   const time = eventTime(item)
-  const dateLabel = escape(`${eventDate(record)}${time ? ` · ${time}` : ''}`)
-  date.innerHTML = record.date
+  const schedule = eventSchedule(item)
+  const dateLabel = escape(`${schedule || eventDate(record)}${time ? ` · ${time}` : ''}`)
+  date.innerHTML = record.date && !schedule
     ? `<time datetime="${record.date}">${dateLabel}</time>`
     : dateLabel
   dialog.querySelector('h3').textContent = content.title

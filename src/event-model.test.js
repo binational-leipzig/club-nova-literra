@@ -4,6 +4,7 @@ import {
   addDays,
   calendarRows,
   expandEvents,
+  nextFeaturedEvent,
   overview,
   periodOccurrences,
   todayKey,
@@ -103,6 +104,18 @@ test('every 2027 Thursday has one club or workshop meeting without overlapping s
   assert.equal(club[0].event.venue.uk, 'Місце — за запитом')
   assert.equal(club[0].event.venue.de, 'Ort auf Anfrage')
   assert.equal(overview(schedule, 'upcoming', '2026-12-11', 'planning').length, 1)
+})
+
+test('routine meetings stay in the calendar without taking the home-page preview', () => {
+  const records = expandEvents(events)
+  assert.equal(nextFeaturedEvent(records, '2027-01-08').event.id, 'writing-workshop')
+  assert.equal(nextFeaturedEvent(records, '2027-01-22').date, '2027-02-04')
+  assert.equal(nextFeaturedEvent(records, '2027-12-24'), undefined)
+  assert.ok(
+    periodOccurrences(records, 'upcoming', '2027-12-24').some(
+      ({ event }) => event.id === 'thursday-club',
+    ),
+  )
 })
 
 test('undated events validate type, recurrence and unique identifiers', () => {

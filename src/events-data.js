@@ -1,8 +1,9 @@
 // Edit events and announcements here. Dates use YYYY-MM-DD.
-// Event type: activity (events/classes) or planning (create together).
+// Event type: activity (workshops/classes) or planning (other events).
 // repeatEveryDays expands a series until endDate; tentative applies to every date.
 // For events on request, set date: null and time: null, without repeatEveryDays or endDate.
 // Set timeOnRequest: true to display a localized time-on-request label instead of a fixed time.
+// schedule labels recurring meetings in the upcoming list; showInHero: false hides routine meetings on the home page.
 // Announcements have no calendar date and are shown separately.
 // cover uses a poster from public/media/aktuelles without adding a video.
 // photos lists WebP filenames (without extension) from public/media/events/<event id>/.
@@ -103,6 +104,8 @@ export const events = [
   },
   {
     id: 'thursday-club',
+    schedule: { de: 'Donnerstags', uk: 'Щочетверга' },
+    showInHero: false,
     date: '2027-01-14',
     endDate: '2027-12-31',
     type: 'planning',
@@ -120,7 +123,7 @@ export const events = [
       description:
         'Wir treffen uns zum Austausch, sammeln Ideen und planen gemeinsam die nächsten Clubveranstaltungen. Komm dazu, auch wenn du zum ersten Mal dabei bist.',
       meta: [
-        ['Rhythmus', 'Donnerstags'],
+        ['Rhythmus', 'Donnerstags, wenn kein Workshop stattfindet'],
         ['Uhrzeit', 'Auf Anfrage'],
         ['Ort', 'Auf Anfrage'],
       ],
@@ -132,7 +135,7 @@ export const events = [
       description:
         'Зустрічаємося, щоб поспілкуватися, обговорити ідеї та разом спланувати майбутні події клубу. Долучайся, навіть якщо ти вперше.',
       meta: [
-        ['Розклад', 'По четвергах'],
+        ['Розклад', 'Щочетверга, коли немає воркшопів і майстерень'],
         ['Час', 'За запитом'],
         ['Місце', 'За запитом'],
       ],
@@ -251,7 +254,7 @@ export const events = [
       '33',
       '35',
     ],
-    type: 'activity',
+    type: 'planning',
     time: '18:00–20:00',
     venue: {
       de: 'Smart City Lab, Leipzig',
