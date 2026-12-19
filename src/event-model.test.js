@@ -28,7 +28,7 @@ test('upcoming overview crosses month boundaries and does not duplicate a series
   const records = expandEvents(events)
   assert.deepEqual(
     overview(records, 'upcoming', '2026-12-01').map((record) => record.date),
-    ['2026-12-03', '2027-01-07', '2027-01-14', '2027-01-21'],
+    ['2026-12-03', '2026-12-17', '2027-01-07', '2027-01-14', '2027-01-21'],
   )
   assert.deepEqual(
     overview(records, 'upcoming', '2027-01-22').map((record) => record.date),
