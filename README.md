@@ -51,6 +51,10 @@ Preview priority is: explicit `cover`, first video poster, first gallery photo, 
 `public/media/event-placeholder.png`. Events without their own media use the shared cover
 automatically, both on the home page and in the event list.
 
+For an uncropped responsive poster, use `cover: { src, width, height, fit: 'contain',
+mobile: { src, width, height } }`. The mobile image is used below 640px; both images
+are also available in the event details, with a link to the full-size poster.
+
 - Posters: `public/media/aktuelles/<file>.jpg`.
 - Videos: `public/media/aktuelles/<file>.mp4`, with a matching JPG poster.
 - Gallery photos: `public/media/events/<event-id>/<file>.webp`.

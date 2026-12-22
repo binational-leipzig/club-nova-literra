@@ -8,6 +8,8 @@ const fallbackPreview = Object.freeze({
 })
 
 export function getEventPreview(event) {
+  if (event.cover?.src) return { ...event.cover, fallback: false }
+
   const poster = event.cover?.file ? event.cover : event.videos?.find((video) => video.file)
   if (poster) {
     return {

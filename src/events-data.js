@@ -10,6 +10,17 @@
 export const events = [
   {
     id: 'vbl-video-workshop',
+    cover: {
+      src: '/media/events/vbl-video-workshop/poster-landscape.png',
+      width: 1600,
+      height: 1200,
+      fit: 'contain',
+      mobile: {
+        src: '/media/events/vbl-video-workshop/poster-portrait.png',
+        width: 1080,
+        height: 1350,
+      },
+    },
     date: '2027-01-07',
     type: 'activity',
     time: null,

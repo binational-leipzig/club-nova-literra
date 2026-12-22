@@ -13,7 +13,11 @@ const assertAsset = (path, eventId) =>
   )
 
 test('every published event and announcement has an available preview', () => {
-  for (const event of published) assertAsset(getEventPreview(event).src, event.id)
+  for (const event of published) {
+    const preview = getEventPreview(event)
+    assertAsset(preview.src, event.id)
+    if (preview.mobile) assertAsset(preview.mobile.src, event.id)
+  }
 })
 
 test('published videos include both the video and its poster', () => {

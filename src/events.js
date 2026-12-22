@@ -46,6 +46,7 @@ const copy = {
     shown: (count, total) => `${count} von ${total} angezeigt`,
     nearestEvent: 'Nächste Veranstaltung',
     allEvents: 'Alle Veranstaltungen',
+    openPoster: 'Plakat in voller Größe öffnen',
   },
   uk: {
     activity: 'Воркшопи',
@@ -78,6 +79,7 @@ const copy = {
     shown: (count, total) => `Показано ${count} з ${total}`,
     nearestEvent: 'Найближча подія',
     allEvents: 'Усі події',
+    openPoster: 'Відкрити афішу в повному розмірі',
   },
 }
 const occurrences = expandEvents(events)
@@ -93,6 +95,7 @@ const singleColumn = window.matchMedia('(max-width: 959px)')
 const notices = document.getElementById('announcement-list')
 const dialog = document.getElementById('event-dialog')
 const media = document.getElementById('event-media')
+const poster = document.getElementById('event-poster')
 const gallery = createEventGallery(document.getElementById('event-gallery'))
 const contact = document.getElementById('event-contact')
 const now = parseDate(todayKey())
@@ -131,24 +134,44 @@ const kind = (event) => /* HTML */ `
   <span class="event-kind" data-type="${event.type}">${text()[event.type]}</span>
 `
 
+function previewImage(preview, hero = false, alt = '') {
+  const image = /* HTML */ `
+    <img
+      src="${escape(preview.src)}"
+      ${preview.width ? `width="${preview.width}" height="${preview.height}"` : ''}
+      ${preview.fallback ? 'data-preview-fallback' : ''}
+      alt="${escape(alt)}"
+      decoding="async"
+      ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}
+    />
+  `
+  return preview.mobile
+    ? /* HTML */ `
+        <picture>
+          <source
+            media="(max-width: 639px)"
+            srcset="${escape(preview.mobile.src)}"
+            width="${preview.mobile.width}"
+            height="${preview.mobile.height}"
+          />
+          ${image}
+        </picture>
+      `
+    : image
+}
+
 function previewButton(event, key, hero = false) {
   const preview = getEventPreview(event)
   return /* HTML */ `
     <button
       type="button"
       class="${hero ? 'hero-event-preview' : 'event-preview'}"
+      ${preview.fit === 'contain' ? 'data-preview-fit="contain"' : ''}
       data-details="${escape(key)}"
       aria-haspopup="dialog"
       aria-label="${escape(`${text().details}: ${event[state.language].cardTitle}`)}"
     >
-      <img
-        src="${escape(preview.src)}"
-        ${preview.width ? `width="${preview.width}" height="${preview.height}"` : ''}
-        ${preview.fallback ? 'data-preview-fallback' : ''}
-        alt=""
-        decoding="async"
-        ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}
-      />
+      ${previewImage(preview, hero)}
     </button>
   `
 }
@@ -569,6 +592,15 @@ function renderDetails(record) {
     ? `<time datetime="${record.date}">${dateLabel}</time>`
     : dateLabel
   dialog.querySelector('h3').textContent = content.title
+  poster.hidden = !item.cover?.src
+  const cover = getEventPreview(item)
+  const fullPoster = window.matchMedia('(max-width: 639px)').matches ? cover.mobile || cover : cover
+  poster.innerHTML = poster.hidden ? '' : /* HTML */ `
+    <a href="${escape(fullPoster.src)}" target="_blank" rel="noopener">
+      ${previewImage(cover, false, content.cardTitle)}
+      <span class="event-text-button">${text().openPoster}</span>
+    </a>
+  `
   dialog.querySelector('[data-event-description]').textContent = content.description
   dialog.querySelector('[data-event-meta]').innerHTML = content.meta
     .map(

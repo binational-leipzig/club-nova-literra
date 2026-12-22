@@ -575,6 +575,24 @@ html[data-active-lang="uk"] [data-lang="uk"] {
 .hero-event-preview img[data-preview-fallback] {
   object-position: center top;
 }
+.hero-event-preview picture,
+.event-preview picture,
+.event-poster picture {
+  display: block;
+}
+.hero-event-preview[data-preview-fit="contain"],
+.event-preview[data-preview-fit="contain"] {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  background: white;
+}
+.hero-event-preview[data-preview-fit="contain"] img,
+.event-preview[data-preview-fit="contain"] img {
+  position: static;
+  height: auto;
+  object-fit: contain;
+}
 .event-card > .event-row-copy {
   padding: 1.5rem;
 }
@@ -1099,6 +1117,21 @@ html:has(#event-dialog[open]) {
 
 .event-meta dd {
   overflow-wrap: anywhere;
+}
+
+.event-poster {
+  margin-top: 1.25rem;
+}
+.event-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.event-poster .event-text-button {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: center;
 }
 
 .event-gallery {
