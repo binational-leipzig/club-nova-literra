@@ -26,8 +26,8 @@ export const events = [
     time: null,
     venue: null,
     de: {
-      cardTitle: 'Workshop WBL',
-      title: 'Workshop WBL',
+      cardTitle: 'Workshop VBL',
+      title: 'Workshop VBL',
       summary:
         'Erzähle deine Geschichte mit Video, Ton und visuellem Storytelling! Ein kreativer Workshop mit Chandler zu Videoaufnahme, Schnitt und Audio.',
       description: [
@@ -46,8 +46,8 @@ export const events = [
       ],
     },
     uk: {
-      cardTitle: 'Майстер-клас WBL',
-      title: 'Майстер-клас WBL',
+      cardTitle: 'Майстер-клас VBL',
+      title: 'Майстер-клас VBL',
       summary:
         'Розкажи свою історію за допомогою відео, звуку та візуального сторітелінгу! Творчий майстер-клас із Чендлером: відеозйомка, монтаж і робота зі звуком.',
       description: [
