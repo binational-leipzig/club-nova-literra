@@ -24,11 +24,7 @@ export const events = [
     date: '2027-01-07',
     type: 'activity',
     time: null,
-    timeOnRequest: true,
-    venue: {
-      de: 'Ort auf Anfrage',
-      uk: 'Місце — за запитом',
-    },
+    venue: null,
     de: {
       cardTitle: 'Workshop VBL: Videoaufnahme und Editing',
       title: 'Workshop VBL: Videoaufnahme und Editing',
@@ -46,7 +42,6 @@ export const events = [
       meta: [
         ['Dozent', 'Chandler'],
         ['Teilnahme', 'Für alle'],
-        ['Ort', 'Auf Anfrage'],
         ['Anmeldung und weitere Informationen', 'nikolenko@verband-binationaler.de'],
       ],
     },
@@ -67,7 +62,6 @@ export const events = [
       meta: [
         ['Викладач', 'Чендлер'],
         ['Участь', 'Для всіх'],
-        ['Місце', 'За запитом'],
         ['Реєстрація та додаткова інформація', 'nikolenko@verband-binationaler.de'],
       ],
     },

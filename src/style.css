@@ -593,6 +593,20 @@ html[data-active-lang="uk"] [data-lang="uk"] {
   height: auto;
   object-fit: contain;
 }
+@media (min-width: 640px) {
+  .hero-event-preview[data-preview-fit="contain"],
+  .event-preview[data-preview-fit="contain"] {
+    background: var(--color-brand-navy) url('./assets/topo-bg.jpg') center / cover;
+  }
+  .hero-event-preview[data-preview-fit="contain"] {
+    flex-shrink: 0;
+    height: 11rem;
+  }
+  .hero-event-preview[data-preview-fit="contain"] picture,
+  .hero-event-preview[data-preview-fit="contain"] img {
+    height: 100%;
+  }
+}
 .event-card > .event-row-copy {
   padding: 1.5rem;
 }

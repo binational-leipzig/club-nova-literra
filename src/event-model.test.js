@@ -64,15 +64,14 @@ test('on-request events stay upcoming without occupying a calendar date', () => 
   assert.ok(!records.some((record) => record.date === '2026-12-10'))
 })
 
-test('the video workshop has a confirmed January date with time and venue on request', () => {
+test('the video workshop keeps its confirmed January date without placeholder time or venue labels', () => {
   const records = expandEvents(events)
   const workshop = records.find((record) => record.event.id === 'vbl-video-workshop')
   assert.equal(workshop.date, '2027-01-07')
   assert.ok(!workshop.event.tentative)
   assert.equal(workshop.event.time, null)
-  assert.equal(workshop.event.timeOnRequest, true)
-  assert.equal(workshop.event.venue.uk, 'Місце — за запитом')
-  assert.equal(workshop.event.venue.de, 'Ort auf Anfrage')
+  assert.ok(!workshop.event.timeOnRequest)
+  assert.equal(workshop.event.venue, null)
   assert.ok(periodOccurrences(records, 'upcoming', '2027-01-07', 'activity').includes(workshop))
   assert.ok(periodOccurrences(records, 'past', '2027-01-08', 'activity').includes(workshop))
   assert.ok(!overview(records, 'upcoming', '2027-01-08').includes(workshop))
