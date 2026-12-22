@@ -386,7 +386,7 @@ html[data-active-lang="uk"] [data-lang="uk"] {
 }
 @media (min-width: 1024px) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - 2rem) / 2.2 - 55px));
     grid-template-areas: "project event";
     gap: 2rem;
   }
@@ -600,11 +600,20 @@ html[data-active-lang="uk"] [data-lang="uk"] {
   }
   .hero-event-preview[data-preview-fit="contain"] {
     flex-shrink: 0;
+    width: fit-content;
+    max-width: 100%;
     height: 11rem;
+    margin-inline: auto;
+    background: none;
   }
   .hero-event-preview[data-preview-fit="contain"] picture,
   .hero-event-preview[data-preview-fit="contain"] img {
     height: 100%;
+  }
+  .hero-event-preview[data-preview-fit="contain"] img {
+    width: auto;
+    max-width: 100%;
+    border-radius: 1rem;
   }
 }
 .event-card > .event-row-copy {
